@@ -269,3 +269,24 @@ html:not([data-tema="dossie-investigacao"]) .hx-ficha-strip .hx-proto { display:
 html:not([data-tema="dossie-investigacao"]) .hx-page-title { font-size: 1.9rem; }
 html:not([data-tema="dossie-investigacao"]) .hx-page-head-in { flex-wrap: wrap; }
 }
+
+
+/* ═════ Aba Descrição: leitura confortável ═════ */
+#aba-descricao .desc-grid { display: grid; gap: 14px 18px; align-items: start; margin-bottom: 4px; }
+#aba-descricao .desc-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#aba-descricao .desc-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#aba-descricao .descricao-field { margin-bottom: 14px; }
+#aba-descricao .descricao-field label { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: .68rem; letter-spacing: 2.5px; }
+#aba-descricao .descricao-field label::before { content: ''; width: 14px; height: 2px; background: var(--tema-primary, #8a2be2); box-shadow: 0 0 8px var(--tema-primary, #8a2be2); }
+#aba-descricao .descricao-field textarea {
+    display: block; width: 100%; min-height: 76px; overflow: hidden !important; resize: none;
+    padding: 14px 16px; border-radius: 10px;
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif !important;
+    font-size: .92rem; line-height: 1.65; letter-spacing: .01em; font-weight: 400; color: #ece8f2;
+    background: rgba(0, 0, 0, .38); border: 1px solid var(--border);
+    transition: border-color .2s, box-shadow .2s, background .2s;
+}
+#aba-descricao .descricao-field textarea::placeholder { color: #6b6678; font-style: italic; }
+#aba-descricao .descricao-field textarea:focus { background: rgba(0, 0, 0, .55); border-color: var(--tema-primary, var(--purple)); box-shadow: 0 0 0 3px rgba(var(--tema-glow-rgb, 138, 43, 226), .18); }
+#aba-descricao .desc-historia textarea { min-height: 160px; }
+@media (max-width: 900px) { #aba-descricao .desc-grid-2, #aba-descricao .desc-grid-3 { grid-template-columns: 1fr; } #aba-descricao .descricao-field textarea { font-size: 1rem; padding: 12px 14px; } }

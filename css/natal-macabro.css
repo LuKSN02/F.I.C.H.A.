@@ -1,0 +1,210 @@
+/* ═══════════════════════════════════════════════════════════════
+   TEMA · NATAL MACABRO  — bruto, sujo e sangrento
+   Escopo: html[data-tema="natal-macabro"]
+   ═══════════════════════════════════════════════════════════════ */
+@font-face { font-family: 'NM Eater'; src: url('../assets/fonts/eater-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'NM Elite'; src: url('../assets/fonts/special-elite-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'NM Eater'; src: url('assets/fonts/eater-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'NM Elite'; src: url('assets/fonts/special-elite-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+
+:root[data-tema="natal-macabro"] {
+    --tema-primary: #c1121f; --tema-primary-light: #ff3b3b; --tema-primary-dark: #4a0006;
+    --tema-bg-body1: #1a0204; --tema-bg-body2: #050001;
+    --tema-glow-rgb: 193,18,31; --tema-glow-light-rgb: 255,59,59;
+    --purple: #c1121f; --purple-neon: #ff4d4d; --purple-dark: #4a0006; --purple-glow: rgba(193,18,31,.55);
+    --bg: #0a0203; --card: #0d0203; --border: rgba(193,18,31,.38); --text-dim: #a8928f;
+    --nm-bone: #efe4dc; --nm-bone-2: #bdb0a8; --nm-blood: #b30010; --nm-ink: #080000;
+    --nm-font-title: 'NM Eater', 'Creepster', Impact, sans-serif;
+    --nm-font-body: 'NM Elite', 'Special Elite', 'Courier Prime', monospace;
+    --nm-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+    --nm-noise-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .6  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    --nm-jag: polygon(0 4px, 2% 0, 5% 3px, 9% 0, 14% 4px, 19% 1px, 26% 3px, 33% 0, 41% 4px, 48% 1px, 56% 3px, 63% 0, 71% 4px, 78% 1px, 86% 3px, 93% 0, 97% 3px, 100% 1px, 100% calc(100% - 3px), 96% 100%, 90% calc(100% - 4px), 82% 100%, 74% calc(100% - 3px), 66% 100%, 58% calc(100% - 4px), 49% 100%, 40% calc(100% - 3px), 31% 100%, 22% calc(100% - 4px), 13% 100%, 6% calc(100% - 3px), 0 100%);
+}
+
+/* ── fundo: carne, sangue e ruído ── */
+html[data-tema="natal-macabro"] body {
+    font-family: var(--nm-font-body) !important; color: var(--nm-bone);
+    background:
+        radial-gradient(ellipse 520px 380px at 8% 12%, rgba(150,0,12,.55), transparent 70%),
+        radial-gradient(ellipse 620px 420px at 96% 40%, rgba(120,0,10,.5), transparent 70%),
+        radial-gradient(ellipse 700px 380px at 40% 105%, rgba(160,0,14,.45), transparent 70%),
+        linear-gradient(180deg, #1c0305 0%, #070001 100%);
+    background-attachment: fixed;
+}
+html[data-tema="natal-macabro"] body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none; background: var(--nm-noise); opacity: .22; mix-blend-mode: overlay; }
+html[data-tema="natal-macabro"] body::after { content: ''; position: fixed; inset: 0; z-index: 1090; pointer-events: none; box-shadow: inset 0 0 160px 40px rgba(0,0,0,.85); }
+/* escorrimento de sangue no topo da tela */
+html[data-tema="natal-macabro"] html::before, html[data-tema="natal-macabro"] .nm-drips { display: block; }
+.nm-drips { display: none; position: absolute; top: 54px; left: 0; right: 0; height: 64px; z-index: 1; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath fill='%23a30010' d='M0 0h1200v14c-12 0-14 8-24 8s-12 40-22 40-10-40-22-40c-16 0-14 24-26 24s-10-34-24-34-12 58-24 58-10-58-22-58-12 20-24 20-14-30-26-30c-14 0-12 74-24 74s-12-74-24-74-12 16-24 16-12-28-26-28-12 46-24 46-10-46-22-46-14 14-26 14-10-22-22-22-14 62-26 62-10-62-22-62-12 18-26 18-12-30-24-30-12 36-24 36-10-36-22-36-14 20-26 20-12-28-24-28-10 52-22 52-12-52-24-52-12 14-26 14-10-24-24-24-12 68-24 68-12-68-24-68-14 18-26 18-12-26-24-26-10 40-22 40-12-40-24-40-12 16-26 16-12-30-24-30-12 56-24 56-10-56-22-56-14 20-26 20-12-24-24-24-10 34-22 34-12-34-24-34-12 14-26 14-12-28-24-28-12 70-24 70-10-70-22-70-14 16-26 16-12-30-24-30-12 44-24 44-10-44-22-44-14 18-26 18-12-26-24-26-10 38-22 38-12-38-24-38-12 14-26 14z'/%3E%3C/svg%3E") top center / 100% 100% no-repeat; opacity: .92; filter: drop-shadow(0 4px 6px rgba(0,0,0,.7)); }
+html[data-tema="natal-macabro"] .nm-drips { display: block; }
+html[data-tema="natal-macabro"] .ficha-wrapper, html[data-tema="natal-macabro"] .hx-ficha-strip { position: relative; z-index: 2; }
+
+/* ── navbar ── */
+html[data-tema="natal-macabro"] .custom-nav { background: #070001 !important; border-bottom: 3px solid var(--nm-blood) !important; box-shadow: 0 6px 24px rgba(160,0,12,.35); }
+html[data-tema="natal-macabro"] .custom-nav .nav-link { font-family: var(--nm-font-body) !important; letter-spacing: 2px; padding-left: .6rem !important; padding-right: .6rem !important; color: var(--nm-bone-2) !important; }
+html[data-tema="natal-macabro"] .custom-nav .nav-link:hover { color: #ff3b3b !important; }
+html[data-tema="natal-macabro"] .hx-brand-logo { width: 46px !important; height: 46px !important; }
+html[data-tema="natal-macabro"] .hx-brand-text, html[data-tema="natal-macabro"] .navbar-brand { font-family: var(--nm-font-title) !important; color: var(--nm-bone) !important; text-shadow: 0 0 10px rgba(255,0,0,.6); }
+html[data-tema="natal-macabro"] .btn-temas, html[data-tema="natal-macabro"] .btn-voltar, html[data-tema="natal-macabro"] #btn-portrait, html[data-tema="natal-macabro"] #btn-natal-tablet {
+    font-family: var(--nm-font-body) !important; background: #14040a !important; color: var(--nm-bone) !important; border: 1px solid var(--nm-blood) !important; border-radius: 0 !important; letter-spacing: 1px; text-transform: uppercase; padding-left: 12px !important; padding-right: 12px !important; font-size: .68rem !important; white-space: nowrap; clip-path: polygon(0 0, 97% 0, 100% 50%, 97% 100%, 0 100%, 3% 50%); }
+html[data-tema="natal-macabro"] .btn-temas:hover, html[data-tema="natal-macabro"] .btn-voltar:hover, html[data-tema="natal-macabro"] #btn-natal-tablet:hover { background: var(--nm-blood) !important; color: #fff !important; }
+html[data-tema="natal-macabro"] #btn-natal-tablet { display: inline-flex; align-items: center; cursor: pointer; padding: 6px 16px; font-size: .75rem; background: var(--nm-blood) !important; color: #fff !important; }
+#btn-natal-tablet, #btn-natal-tablet-m { display: none; }
+html[data-tema="natal-macabro"] #btn-natal-tablet-m { display: block; }
+html[data-tema="natal-macabro"] .temas-dropdown { background: #0b0102 !important; border: 2px solid var(--nm-blood) !important; border-radius: 0 !important; }
+html[data-tema="natal-macabro"] .temas-dropdown .td-item.ativo { color: #ff3b3b; }
+
+/* ── faixa "classificado" vira aviso de natal ── */
+html[data-tema="natal-macabro"] .hx-ficha-label { font-family: var(--nm-font-body) !important; color: var(--nm-bone-2) !important; }
+html[data-tema="natal-macabro"] .hx-ficha-strip .hx-stamp { font-size: 0 !important; border: 3px solid var(--nm-blood) !important; background: transparent; transform: rotate(-4deg); padding: 4px 16px; }
+html[data-tema="natal-macabro"] .hx-ficha-strip .hx-stamp::after { content: 'FELIZ NATAL?'; font: 1.35rem/1 var(--nm-font-title); color: var(--nm-blood); letter-spacing: 3px; text-shadow: 0 0 8px rgba(255,0,0,.45); }
+html[data-tema="natal-macabro"] .hx-proto { color: var(--nm-bone-2) !important; font-family: var(--nm-font-body) !important; }
+
+/* ── cartões: placas rasgadas, escuras, bordas de sangue seco ── */
+html[data-tema="natal-macabro"] .card-personagem, html[data-tema="natal-macabro"] .card-atributos, html[data-tema="natal-macabro"] .card-recursos,
+html[data-tema="natal-macabro"] .card-defesa, html[data-tema="natal-macabro"] .card-condicoes, html[data-tema="natal-macabro"] .card-cicatrizes,
+html[data-tema="natal-macabro"] .abas, html[data-tema="natal-macabro"] .aba-panel {
+    background: linear-gradient(160deg, rgba(40,4,8,.96), rgba(8,1,2,.98)) !important;
+    border: 0 !important; border-radius: 0 !important; clip-path: var(--nm-jag);
+    box-shadow: none !important; position: relative;
+    outline: none;
+}
+html[data-tema="natal-macabro"] .card-personagem::before, html[data-tema="natal-macabro"] .card-atributos::before, html[data-tema="natal-macabro"] .card-recursos::before,
+html[data-tema="natal-macabro"] .card-defesa::before, html[data-tema="natal-macabro"] .card-condicoes::before, html[data-tema="natal-macabro"] .card-cicatrizes::before,
+html[data-tema="natal-macabro"] .aba-panel::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+    background: repeating-linear-gradient(135deg, #c1121f 0 8px, #efe4dc 8px 16px) left top / 6px 100% no-repeat, var(--nm-noise-soft); }
+html[data-tema="natal-macabro"] .card-personagem > *, html[data-tema="natal-macabro"] .card-atributos > *, html[data-tema="natal-macabro"] .card-recursos > *,
+html[data-tema="natal-macabro"] .card-defesa > *, html[data-tema="natal-macabro"] .card-condicoes > *, html[data-tema="natal-macabro"] .card-cicatrizes > *,
+html[data-tema="natal-macabro"] .aba-panel > * { position: relative; z-index: 1; }
+/* respingos de sangue nos cantos */
+html[data-tema="natal-macabro"] .card-personagem::after, html[data-tema="natal-macabro"] .card-recursos::after {
+    content: ''; position: absolute; right: -20px; bottom: -20px; width: 140px; height: 140px; z-index: 0; pointer-events: none;
+    background: radial-gradient(circle at 60% 60%, rgba(179,0,16,.55) 0 18%, transparent 19%), radial-gradient(circle at 25% 80%, rgba(179,0,16,.5) 0 6%, transparent 7%), radial-gradient(circle at 85% 25%, rgba(179,0,16,.5) 0 5%, transparent 6%), radial-gradient(circle at 40% 40%, rgba(179,0,16,.35) 0 4%, transparent 5%); }
+
+/* ── tipografia ── */
+html[data-tema="natal-macabro"] .sec-title, html[data-tema="natal-macabro"] .card-recursos .label-recurso { font-family: var(--nm-font-title) !important; color: var(--nm-bone) !important; letter-spacing: 3px; text-shadow: 0 0 10px rgba(255,0,0,.45); }
+html[data-tema="natal-macabro"] .label-field, html[data-tema="natal-macabro"] .atrib-label, html[data-tema="natal-macabro"] .nex-box .lbl { font-family: var(--nm-font-body) !important; color: #d0504f !important; letter-spacing: 2px; }
+html[data-tema="natal-macabro"] .value-field { font-family: var(--nm-font-body) !important; color: var(--nm-bone) !important; }
+html[data-tema="natal-macabro"] #display-nome { font-family: var(--nm-font-title) !important; font-size: 1.9rem !important; line-height: 1; letter-spacing: 1px; color: #fff4ee !important; text-shadow: 0 0 14px rgba(255,0,0,.55), 2px 2px 0 #4a0006; }
+html[data-tema="natal-macabro"] #display-classe { font-family: var(--nm-font-title) !important; color: #ff3b3b !important; letter-spacing: 2px; font-size: 1.15rem !important; }
+html[data-tema="natal-macabro"] .atrib-val { font-family: var(--nm-font-title) !important; color: var(--nm-bone) !important; text-shadow: 0 0 10px rgba(255,0,0,.6); }
+html[data-tema="natal-macabro"] .foto-wrapper { border-radius: 0 !important; border: 3px solid var(--nm-bone) !important; box-shadow: 4px 4px 0 var(--nm-blood), 0 0 24px rgba(193,18,31,.55) !important; transform: rotate(-2deg); filter: contrast(1.1) saturate(.9); }
+
+/* ── abas: tiras de fita rasgada ── */
+html[data-tema="natal-macabro"] .abas { background: transparent !important; clip-path: none; gap: 4px; padding: 0; }
+html[data-tema="natal-macabro"] .abas::before, html[data-tema="natal-macabro"] .abas::after { display: none; }
+html[data-tema="natal-macabro"] .aba-btn { font-family: var(--nm-font-body) !important; letter-spacing: 2px; color: var(--nm-bone-2) !important; background: #12030a !important; border: 0 !important; border-radius: 0 !important; clip-path: polygon(0 12%, 4% 0, 100% 6%, 97% 100%, 3% 92%); margin: 0 2px; }
+html[data-tema="natal-macabro"] .aba-btn.active { background: linear-gradient(90deg, #efe4dc, #b9aca4) !important; color: #0a0000 !important; transform: rotate(-1.2deg) scale(1.04); font-weight: 700; }
+html[data-tema="natal-macabro"] .aba-btn::after { display: none !important; }
+html[data-tema="natal-macabro"] .aba-btn:hover:not(.active) { background: var(--nm-blood) !important; color: #fff !important; }
+
+/* ── botões ── */
+html[data-tema="natal-macabro"] .btn-rolar, html[data-tema="natal-macabro"] .btn-rolar-livre, html[data-tema="natal-macabro"] .btn-rolar-pericia,
+html[data-tema="natal-macabro"] .btn-add-item, html[data-tema="natal-macabro"] .btn-add-poder, html[data-tema="natal-macabro"] .ritual-btn-rolar {
+    font-family: var(--nm-font-body) !important; border-radius: 0 !important; background: linear-gradient(90deg, #c1121f, #7a000c) !important; color: #fff !important; border: 0 !important;
+    letter-spacing: 2px; text-transform: uppercase; clip-path: polygon(0 10%, 3% 0, 100% 8%, 98% 100%, 2% 92%); }
+html[data-tema="natal-macabro"] .btn-rolar:hover, html[data-tema="natal-macabro"] .btn-add-item:hover, html[data-tema="natal-macabro"] .btn-add-poder:hover { background: var(--nm-bone) !important; color: #0a0000 !important; }
+html[data-tema="natal-macabro"] .atrib-dado-btn, html[data-tema="natal-macabro"] .btn-recurso, html[data-tema="natal-macabro"] .pb-btn, html[data-tema="natal-macabro"] .foto-gear-btn {
+    background-color: #14040a !important; border: 1px solid var(--nm-blood) !important; border-radius: 0 !important; color: var(--nm-bone) !important; }
+html[data-tema="natal-macabro"] .atrib-dado-btn:hover, html[data-tema="natal-macabro"] .btn-recurso:hover { background-color: var(--nm-blood) !important; }
+
+/* ── barras: listras de bengala doce e sangue ── */
+html[data-tema="natal-macabro"] .barra-track { background: #050001 !important; border: 1px solid #5a0008; border-radius: 0 !important; height: 20px; box-shadow: inset 0 0 8px #000; }
+html[data-tema="natal-macabro"] .barra-fill { border-radius: 0 !important; }
+html[data-tema="natal-macabro"] .barra-vida { background: repeating-linear-gradient(-45deg, #d0141f 0 9px, #8b000c 9px 18px) !important; }
+html[data-tema="natal-macabro"] .barra-san { background: repeating-linear-gradient(-45deg, #e7dcd3 0 9px, #a79a92 9px 18px) !important; }
+html[data-tema="natal-macabro"] .barra-esforco { background: repeating-linear-gradient(-45deg, #8f1a0a 0 9px, #4d0d05 9px 18px) !important; }
+html[data-tema="natal-macabro"] #barra-determinacao { background: repeating-linear-gradient(-45deg, #5b5552 0 9px, #3b3633 9px 18px) !important; }
+
+/* ── log, inputs, perícias ── */
+html[data-tema="natal-macabro"] .log-terminal-bar { background: #1a0306 !important; border-color: #5a0008 !important; }
+html[data-tema="natal-macabro"] .log-rolagens { background: #050001 !important; border-color: #5a0008 !important; font-family: var(--nm-font-body); }
+html[data-tema="natal-macabro"] .log-total.normal { color: #ff3b3b !important; } html[data-tema="natal-macabro"] .log-total.critico { color: var(--nm-bone) !important; text-shadow: 0 0 10px #fff; }
+html[data-tema="natal-macabro"] input, html[data-tema="natal-macabro"] select, html[data-tema="natal-macabro"] textarea { background: #0a0204 !important; color: var(--nm-bone) !important; border: 1px solid #5a0008 !important; border-radius: 0 !important; font-family: var(--nm-font-body) !important; }
+html[data-tema="natal-macabro"] .treinada-dot, html[data-tema="natal-macabro"] .pericia-atrib-badge { background: #4a0006 !important; color: var(--nm-bone) !important; border-radius: 0 !important; }
+html[data-tema="natal-macabro"] .pericia-item:hover, html[data-tema="natal-macabro"] .log-entrada:hover { background: rgba(193,18,31,.14) !important; }
+html[data-tema="natal-macabro"] ::-webkit-scrollbar-thumb { background: #7a000c; } html[data-tema="natal-macabro"] ::-webkit-scrollbar-track { background: #050001; }
+html[data-tema="natal-macabro"] footer { background: #050001 !important; border-top: 4px solid var(--nm-blood) !important; position: relative; z-index: 2; }
+html[data-tema="natal-macabro"] footer * { font-family: var(--nm-font-body) !important; }
+
+/* ══════════ MODO TABLET — NATAL MACABRO ══════════ */
+.nm-tb { position: fixed; inset: 0; z-index: 3000; display: none; background: #050001; overflow: hidden; }
+.nm-tb.show { display: block; }
+.nm-tb-x { position: fixed; top: 10px; right: 10px; z-index: 5; display: flex; gap: 8px; }
+.nm-tb-x button { cursor: pointer; padding: 9px 14px; background: rgba(0,0,0,.75); color: var(--nm-bone, #efe4dc); border: 1px solid #b30010; font: .72rem 'NM Elite', monospace; letter-spacing: .14em; text-transform: uppercase; }
+.nm-tb-x button:hover { background: #b30010; color: #fff; }
+.nm-stage { --nm-bone: #efe4dc; position: absolute; top: 50%; left: 50%; width: min(100vw, calc(100vh * 1.667)); aspect-ratio: 1.667; transform: translate(-50%, -50%); overflow: hidden; container-type: inline-size; color: #fff; font-family: 'NM Elite', monospace;
+    background:
+        radial-gradient(ellipse 38% 55% at 18% 22%, rgba(210,20,20,.75), transparent 70%),
+        radial-gradient(ellipse 40% 50% at 60% 80%, rgba(150,0,10,.8), transparent 70%),
+        radial-gradient(ellipse 30% 40% at 95% 5%, rgba(190,10,20,.7), transparent 70%),
+        radial-gradient(circle at 12% 70%, rgba(80,0,5,.9) 0 7%, transparent 8%), radial-gradient(circle at 48% 12%, rgba(90,0,6,.8) 0 5%, transparent 6%),
+        linear-gradient(135deg, #7a0610, #2a0206 70%); }
+.nm-stage::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02 .06' numOctaves='5' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.4 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity: .7; mix-blend-mode: multiply; pointer-events: none; }
+.nm-stage::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 9cqw 1cqw rgba(0,0,0,.5); pointer-events: none; }
+.nm-ph { position: absolute; right: 0; top: 0; bottom: 0; width: 36%; background: center top / cover no-repeat; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 28%); mask-image: linear-gradient(90deg, transparent 0, #000 28%); filter: contrast(1.08) saturate(1.05); }
+.nm-ph::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, rgba(25,0,3,.75)); }
+.nm-ph.none { opacity: .2; display: grid; place-items: center; font-size: 20cqw; }
+.nm-nome { position: absolute; left: 6%; top: 2.5%; max-width: 66%; white-space: nowrap; font: 15cqw/.9 'NM Eater', Impact, sans-serif; text-transform: uppercase; color: #fff4ee; letter-spacing: .02em; text-shadow: 0 0 2.4cqw rgba(255,60,60,.5), .5cqw .5cqw 0 rgba(60,0,6,.8); word-break: break-word; transform: rotate(-1.5deg); }
+.nm-frase { position: absolute; left: 8%; top: 28%; max-width: 54%; font: italic 700 2.4cqw/1.1 'Oswald', 'Arial Narrow', sans-serif; color: #e0191c; text-shadow: 0 2px 0 #1a0003; cursor: pointer; }
+.nm-frase b { font-size: 3.4cqw; color: #fff; font-style: italic; }
+.nm-hexs { position: absolute; left: .5%; top: 40%; width: 36cqw; aspect-ratio: 522 / 478; }
+.nm-hexs img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 .4cqw .8cqw rgba(0,0,0,.55)); pointer-events: none; user-select: none; }
+.nm-hex { position: absolute; transform: translate(-50%, -50%); line-height: 1; text-align: center; }
+.nm-hex .n { display: block; font: 3.5cqw/1 'NM Eater', Impact, sans-serif; color: #fff; text-shadow: 0 0 1.2cqw rgba(255,40,40,.85), 0 .2cqw .3cqw rgba(0,0,0,.7); }
+.nm-hexs .AGI { left: 48.1%; top: 17.4%; } .nm-hexs .INT { left: 72.7%; top: 35.8%; } .nm-hexs .VIG { left: 64.9%; top: 68.5%; } .nm-hexs .PRE { left: 30.7%; top: 68%; } .nm-hexs .FOR { left: 23.5%; top: 34.6%; }
+.nm-habs { position: absolute; left: 37%; top: 41%; width: 38%; display: grid; gap: 1.1cqw; }
+.nm-hb { position: relative; filter: drop-shadow(0 .5cqw .8cqw rgba(0,0,0,.7)); transform: rotate(-.9deg); }
+.nm-hb:nth-child(even) { transform: rotate(.7deg) translateX(1cqw); }
+.nm-hb .t { display: flex; justify-content: space-between; align-items: baseline; gap: 1cqw; padding: .4cqw 2cqw .3cqw 1.2cqw; background: linear-gradient(90deg, #e9e2dd, #8f8a86); color: #0a0000; font: 700 2.15cqw/1.15 'Oswald', 'Arial Narrow', sans-serif; text-transform: uppercase; clip-path: polygon(0 0, 100% 8%, 99% 100%, 1% 92%); }
+.nm-hb.red .t { background: linear-gradient(90deg, #d20f19, #7d0008); color: #fff; }
+.nm-hb .t i { font-style: italic; font-size: 2.3cqw; }
+.nm-hb .d { padding: .7cqw 1.6cqw .9cqw; background: #040000; color: #f6ece8; font: 600 1.12cqw/1.4 'Oswald', 'Arial Narrow', sans-serif; clip-path: polygon(0 0, 99% 3%, 100% 100%, 2% 96%); }
+.nm-logo { position: absolute; right: 2%; bottom: 3%; display: flex; align-items: center; gap: 1cqw; font: 1.5cqw 'NM Elite', monospace; letter-spacing: .14em; text-shadow: 0 0 .6cqw #000; opacity: .9; }
+.nm-logo img { width: 6cqw; opacity: .85; }
+.nm-assin { position: absolute; right: 4%; bottom: 14%; font: 2.2cqw 'NM Eater', sans-serif; color: rgba(200,230,240,.75); transform: rotate(-8deg); }
+.nm-tb::after { display: none; }
+@media (max-aspect-ratio: 1/1) and (max-width: 900px) {
+    .nm-tb.show .nm-stage { display: none; }
+    .nm-tb.show::after { content: '↻  Gire o aparelho\A para ver a ficha\A no modo tablet (deitado)'; white-space: pre; position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; font: .9rem/2 'NM Elite', monospace; letter-spacing: .12em; color: #e8d6d0; }
+}
+@media (max-width: 720px) { html[data-tema="natal-macabro"] #display-nome { font-size: 1.6rem !important; } }
+
+/* evita estourar a barra de navegação em telas médias */
+@media (min-width: 992px) and (max-width: 1500px) {
+    html[data-tema="natal-macabro"] .hx-nav-search { display: none !important; }
+    html[data-tema="natal-macabro"] .custom-nav .nav-link { letter-spacing: 1px; padding-left: .45rem !important; padding-right: .45rem !important; }
+    html[data-tema="natal-macabro"] .btn-temas, html[data-tema="natal-macabro"] .btn-voltar, html[data-tema="natal-macabro"] #btn-portrait, html[data-tema="natal-macabro"] #btn-natal-tablet { padding-left: 8px !important; padding-right: 8px !important; letter-spacing: .5px; }
+    html[data-tema="natal-macabro"] .hx-brand-logo ~ * { letter-spacing: 2px !important; font-size: 1rem !important; }
+    html[data-tema="natal-macabro"] .custom-nav .nav-link { font-size: .68rem !important; }
+    html[data-tema="natal-macabro"] .btn-temas, html[data-tema="natal-macabro"] .btn-voltar, html[data-tema="natal-macabro"] #btn-portrait, html[data-tema="natal-macabro"] #btn-natal-tablet { font-size: .6rem !important; }
+    html[data-tema="natal-macabro"] .custom-nav .container-fluid { gap: 6px; }
+}
+@media (min-width: 992px) and (max-width: 1290px) {
+    html[data-tema="natal-macabro"] .hx-brand-logo ~ * { display: none !important; }
+    html[data-tema="natal-macabro"] .hx-nav-search { display: none !important; }
+}
+html[data-tema="natal-macabro"] body { overflow-x: hidden; }
+
+/* ── seletor das 3 habilidades principais ── */
+#nm-pick { position: fixed; inset: 0; z-index: 3200; display: grid; place-items: center; padding: 16px; background: rgba(0,0,0,.82); font-family: 'NM Elite', monospace; }
+#nm-pick .nm-pk { width: min(560px, 100%); max-height: 88vh; display: flex; flex-direction: column; background: linear-gradient(160deg, #2a0409, #090102); border: 2px solid #b30010; box-shadow: 0 0 40px rgba(179,0,16,.5); color: #efe4dc; padding: 20px; }
+#nm-pick h3 { margin: 0; font: 1.9rem/1 'NM Eater', Impact, sans-serif; letter-spacing: 2px; color: #fff4ee; text-shadow: 0 0 12px rgba(255,0,0,.55); }
+#nm-pick p { margin: 6px 0 14px; font-size: .78rem; letter-spacing: .08em; color: #bdb0a8; }
+.nm-pk-list { overflow-y: auto; display: grid; gap: 8px; padding-right: 4px; }
+.nm-pk-it { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; cursor: pointer; background: #12030a; border: 1px solid #5a0008; transition: .15s; }
+.nm-pk-it input { display: none; }
+.nm-pk-it .bx { flex: none; width: 20px; height: 20px; margin-top: 2px; border: 2px solid #efe4dc; background: transparent; }
+.nm-pk-it.on { background: #3a050c; border-color: #ff3b3b; }
+.nm-pk-it.on .bx { background: #c1121f; box-shadow: inset 0 0 0 3px #12030a; }
+.nm-pk-it.off { opacity: .4; cursor: not-allowed; }
+.nm-pk-it:hover:not(.off) { border-color: #ff3b3b; }
+.nm-pk-it .nm b { font-size: .95rem; letter-spacing: .04em; } .nm-pk-it .nm i { color: #ff3b3b; font-style: normal; margin-left: 6px; font-size: .78rem; }
+.nm-pk-it .nm small { display: block; margin-top: 3px; font-size: .68rem; color: #a8928f; line-height: 1.4; }
+.nm-pk-ft { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+.nm-pk-ft span { flex: 1; font: 1.4rem 'NM Eater', sans-serif; color: #ff3b3b; }
+.nm-pk-ft button { cursor: pointer; padding: 10px 16px; font: .75rem 'NM Elite', monospace; letter-spacing: .14em; text-transform: uppercase; border: 1px solid #b30010; background: transparent; color: #efe4dc; }
+.nm-pk-ft .ok { background: #b30010; color: #fff; } .nm-pk-ft .ok:disabled { opacity: .35; cursor: not-allowed; } .nm-pk-ft .c:hover { background: #3a050c; }
+.nm-habs { max-height: 55%; overflow: hidden; }

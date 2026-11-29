@@ -8461,40 +8461,50 @@ confirmarCrop = async function() {
   </div>
 </div>
 
-<!-- ══ MODAL RECEBER FICHA COMPARTILHADA ══ -->
-<div id="modal-receber-ficha" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.92);backdrop-filter:blur(6px);z-index:10003;align-items:center;justify-content:center;padding:16px;">
-  <div style="background:linear-gradient(160deg,#0d0018 0%,#060010 100%);border:1px solid var(--green,#39d353);border-radius:16px;max-width:420px;width:100%;box-shadow:0 0 60px rgba(57,211,83,0.35);overflow:hidden;animation:confirmSlideIn 0.25s cubic-bezier(.22,.68,0,1.1) both;">
-
-    <!-- Header -->
-    <div style="background:linear-gradient(90deg,rgba(57,211,83,0.12) 0%,transparent 70%);border-bottom:1px solid rgba(57,211,83,0.15);padding:20px 24px 16px;display:flex;align-items:center;justify-content:space-between;">
-      <div>
-        <div style="font-size:0.6rem;letter-spacing:4px;color:#6a8aaa;font-family:'Share Tech Mono',monospace;text-transform:uppercase;margin-bottom:4px;">Ficha Recebida</div>
-        <div style="font-size:1.05rem;font-weight:700;letter-spacing:2px;color:white;">📨 FICHA COMPARTILHADA</div>
-      </div>
-      <button onclick="fecharModalReceberFicha(true)" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:#555;width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:0.85rem;display:flex;align-items:center;justify-content:center;transition:0.2s;" onmouseover="this.style.color='#ff6666';this.style.borderColor='rgba(255,60,60,0.3)'" onmouseout="this.style.color='#555';this.style.borderColor='rgba(255,255,255,0.08)'">✕</button>
+<!-- ══ MODAL RECEBER FICHA COMPARTILHADA (prévia) ══ -->
+<style>
+#modal-receber-ficha .pv-box { background:linear-gradient(160deg,#0d0018 0%,#060010 100%); border:1px solid var(--tema-primary,#3a7bd5); border-radius:16px; max-width:760px; width:100%; max-height:92vh; display:flex; flex-direction:column; box-shadow:0 0 60px rgba(var(--tema-glow-rgb,58,123,213),.35); overflow:hidden; animation:confirmSlideIn 0.25s ease; }
+#modal-receber-ficha .pv-top { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 20px; border-bottom:1px solid rgba(var(--tema-glow-rgb,58,123,213),.2); background:linear-gradient(90deg,rgba(var(--tema-glow-rgb,58,123,213),.14),transparent 70%); }
+#modal-receber-ficha .pv-tag { font:.6rem 'Share Tech Mono',monospace; letter-spacing:4px; color:#6a8aaa; text-transform:uppercase; }
+#modal-receber-ficha .pv-x { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.1); color:#888; width:32px; height:32px; border-radius:8px; cursor:pointer; }
+#modal-receber-ficha .pv-body { overflow-y:auto; padding:20px; display:grid; gap:18px; }
+#modal-receber-ficha .pv-id { display:flex; gap:16px; align-items:center; }
+#modal-receber-ficha .pv-foto { flex:none; width:96px; height:120px; border-radius:10px; background:#12091f center/cover no-repeat; border:2px solid var(--tema-primary,#3a7bd5); display:grid; place-items:center; font-size:2rem; color:#456; }
+#modal-receber-ficha .pv-nome { font:700 1.6rem/1.1 'Oswald',sans-serif; letter-spacing:1px; color:#fff; }
+#modal-receber-ficha .pv-sub { margin-top:6px; font:.78rem 'Share Tech Mono',monospace; color:#8aa4c0; display:flex; flex-wrap:wrap; gap:6px; }
+#modal-receber-ficha .pv-chip { padding:3px 10px; border:1px solid rgba(var(--tema-glow-rgb,58,123,213),.4); border-radius:99px; color:var(--tema-primary-light,#7ab3f5); font:.7rem 'Share Tech Mono',monospace; letter-spacing:1px; text-transform:uppercase; }
+#modal-receber-ficha .pv-sec { font:700 .62rem 'Oswald',sans-serif; letter-spacing:3px; color:#6a8aaa; text-transform:uppercase; margin-bottom:8px; }
+#modal-receber-ficha .pv-attrs { display:grid; grid-template-columns:repeat(auto-fit,minmax(70px,1fr)); gap:8px; }
+#modal-receber-ficha .pv-attr { text-align:center; padding:10px 4px; background:#080010; border:1px solid #1a3a6e; border-radius:10px; }
+#modal-receber-ficha .pv-attr b { display:block; font:700 1.5rem 'Oswald',sans-serif; color:#fff; }
+#modal-receber-ficha .pv-attr span { font:.6rem 'Share Tech Mono',monospace; letter-spacing:2px; color:var(--tema-primary-light,#7ab3f5); }
+#modal-receber-ficha .pv-bars { display:grid; gap:8px; }
+#modal-receber-ficha .pv-bar { display:grid; grid-template-columns:78px 1fr 64px; gap:10px; align-items:center; font:.68rem 'Share Tech Mono',monospace; letter-spacing:1px; color:#8aa4c0; text-transform:uppercase; }
+#modal-receber-ficha .pv-bar i { display:block; height:10px; border-radius:99px; background:#120a1f; overflow:hidden; }
+#modal-receber-ficha .pv-bar i u { display:block; height:100%; border-radius:99px; }
+#modal-receber-ficha .pv-bar em { font-style:normal; text-align:right; color:#fff; }
+#modal-receber-ficha .pv-chips { display:flex; flex-wrap:wrap; gap:6px; }
+#modal-receber-ficha .pv-hab { padding:10px 12px; background:#080010; border:1px solid #1a3a6e; border-left:3px solid var(--tema-primary,#3a7bd5); border-radius:8px; margin-bottom:6px; }
+#modal-receber-ficha .pv-hab b { font:700 .9rem 'Oswald',sans-serif; letter-spacing:1px; color:#fff; }
+#modal-receber-ficha .pv-hab p { margin:4px 0 0; font:.72rem/1.5 'Share Tech Mono',monospace; color:#8aa4c0; }
+#modal-receber-ficha .pv-cols { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+#modal-receber-ficha .pv-vazio { font:.72rem 'Share Tech Mono',monospace; color:#556; }
+#modal-receber-ficha .pv-ft { display:flex; gap:10px; padding:14px 20px; border-top:1px solid rgba(var(--tema-glow-rgb,58,123,213),.2); background:rgba(0,0,0,.35); }
+#modal-receber-ficha .pv-ft button { cursor:pointer; padding:12px; border-radius:10px; font:700 .85rem 'Oswald',sans-serif; letter-spacing:2px; text-transform:uppercase; }
+#modal-receber-ficha .pv-ft .n { flex:1; background:transparent; border:1px solid #1a3a6e; color:#8aa4c0; }
+#modal-receber-ficha .pv-ft .y { flex:2; background:var(--green,#39d353); border:1px solid var(--green,#39d353); color:#06120a; }
+@media (max-width:640px){ #modal-receber-ficha .pv-cols{grid-template-columns:1fr;} #modal-receber-ficha .pv-foto{width:76px;height:96px;} #modal-receber-ficha .pv-nome{font-size:1.25rem;} }
+</style>
+<div id="modal-receber-ficha" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.92);backdrop-filter:blur(6px);z-index:10003;align-items:center;justify-content:center;padding:12px;">
+  <div class="pv-box">
+    <div class="pv-top">
+      <div><div class="pv-tag">Ficha compartilhada · prévia</div></div>
+      <button class="pv-x" onclick="fecharModalReceberFicha(true)" aria-label="Fechar">✕</button>
     </div>
-
-    <!-- Corpo -->
-    <div style="padding:24px;">
-      <div style="font-size:0.75rem;color:#6a8aaa;font-family:'Share Tech Mono',monospace;line-height:1.6;margin-bottom:16px;">
-        Alguém compartilhou a ficha do agente abaixo com você.
-      </div>
-
-      <div style="background:#080010;border:1px solid #1a3a6e;border-radius:10px;padding:16px 18px;margin-bottom:20px;text-align:center;">
-        <div style="font-size:0.55rem;letter-spacing:3px;color:#444;font-family:'Share Tech Mono',monospace;text-transform:uppercase;margin-bottom:8px;">Agente</div>
-        <div id="receber-ficha-nome" style="font-size:1.15rem;font-weight:700;color:white;letter-spacing:1px;font-family:'Oswald',sans-serif;margin-bottom:4px;"></div>
-        <div id="receber-ficha-info" style="font-size:0.78rem;color:#6a8aaa;font-family:'Share Tech Mono',monospace;"></div>
-      </div>
-
-      <div style="font-size:0.75rem;color:#6a8aaa;font-family:'Share Tech Mono',monospace;line-height:1.6;margin-bottom:18px;">
-        Deseja adicionar uma cópia desta ficha à sua conta?
-      </div>
-
-      <!-- Botões -->
-      <div style="display:flex;gap:8px;">
-        <button onclick="fecharModalReceberFicha(true)" style="flex:1;background:transparent;border:1px solid #1a3a6e;color:#6a8aaa;font-family:'Oswald',sans-serif;font-size:0.78rem;font-weight:700;letter-spacing:1px;padding:10px;border-radius:8px;cursor:pointer;transition:0.2s;" onmouseover="this.style.borderColor='var(--red,#e84040)';this.style.color='var(--red,#e84040)'" onmouseout="this.style.borderColor='#1a3a6e';this.style.color='#6a8aaa'">✕ Não, ignorar</button>
-        <button onclick="aceitarFichaCompartilhada()" style="flex:2;background:rgba(57,211,83,0.15);border:1px solid var(--green,#39d353);color:var(--green,#39d353);font-family:'Oswald',sans-serif;font-size:0.85rem;font-weight:700;letter-spacing:2px;padding:10px;border-radius:8px;cursor:pointer;transition:0.2s;" onmouseover="this.style.background='var(--green,#39d353)';this.style.color='#06120a'" onmouseout="this.style.background='rgba(57,211,83,0.15)';this.style.color='var(--green,#39d353)'">✓ SIM, ADICIONAR</button>
-      </div>
+    <div class="pv-body" id="receber-ficha-previa"></div>
+    <div class="pv-ft">
+      <button class="n" onclick="fecharModalReceberFicha(true)">Fechar</button>
+      <button class="y" onclick="aceitarFichaCompartilhada()">＋ Adicionar</button>
     </div>
   </div>
 </div>
@@ -8661,9 +8671,52 @@ async function verificarFichaCompartilhada() {
     const origem = dados.ficha.origem || '—';
     const nivel  = dados.ficha.nivel  || 1;
 
-    document.getElementById('receber-ficha-nome').textContent = nome + codinome;
-    document.getElementById('receber-ficha-info').textContent = `Nível ${nivel} • ${classe} • ${origem}`;
+    document.getElementById('receber-ficha-previa').innerHTML = renderPreviaFicha(dados);
     document.getElementById('modal-receber-ficha').style.display = 'flex';
+}
+
+function renderPreviaFicha(d) {
+    const f = d.ficha || {}, e = d.estado || {};
+    const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    const cut = (t, n) => { t = String(t || '').replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n - 1) + '…' : t; };
+    const foto = f.fotoCostum || e.fotoCostum || f.avatar || '';
+    const vig = f.sistema === 'vigilia';
+    const chips = [];
+    if (vig) {
+        if (f.perfil) chips.push(f.perfil); if (f.ocupacao) chips.push(f.ocupacao); chips.push('Nível ' + (f.nivel || 1)); chips.push('Ordem 2 · Vigília');
+    } else {
+        if (f.classe) chips.push(f.classe); if (f.origem) chips.push(f.origem);
+        const nex = (e.progressao && e.progressao.nex) || f.nex; if (nex) chips.push('NEX ' + String(nex).replace('%', '') + '%');
+        chips.push('Ordem 1');
+    }
+    const bar = (nome, v, cor) => { v = v || {}; const m = +v.max || 0, a = +v.atual || 0, pct = m ? Math.max(0, Math.min(100, a / m * 100)) : 0;
+        return `<div class="pv-bar"><span>${nome}</span><i><u style="width:${pct}%;background:${cor}"></u></i><em>${a}/${m}</em></div>`; };
+    let atrs = '', barras = '', pericias = '', habs = [], extra = '';
+    if (vig) {
+        const a = f.atributos || {};
+        atrs = [['fisico','Físico'],['mente','Mente'],['emocao','Emoção']].map(([k, l]) => `<div class="pv-attr"><b>d${a[k] || 4}</b><span>${l}</span></div>`).join('');
+        barras = bar('PV', f.pv, '#d0141f') + bar('PD', f.pd, '#39d353');
+        const nm = { acrobacia:'Acrobacia', aptidao:'Aptidão', atletismo:'Atletismo', crime:'Crime', disciplina:'Disciplina', enganacao:'Enganação', furtividade:'Furtividade', intimidacao:'Intimidação', intuicao:'Intuição', luta:'Luta', maquinas:'Máquinas', medicina:'Medicina', ocultismo:'Ocultismo', percepcao:'Percepção', persuasao:'Persuasão', pesquisa:'Pesquisa', pontaria:'Pontaria', sobrevivencia:'Sobrevivência', tecnologia:'Tecnologia', vigor:'Vigor' };
+        pericias = Object.entries(f.pericias || {}).filter(([k, v]) => v > 4).map(([k, v]) => `<span class="pv-chip">${esc(nm[k] || k)} d${v}</span>`).join('');
+        habs = (f.habilidades || []).map(h => ({ nome: h.nome, desc: h.desc }));
+    } else {
+        const a = f.atributos || {};
+        atrs = ['AGI','FOR','INT','PRE','VIG'].map(k => `<div class="pv-attr"><b>${a[k] != null ? a[k] : 0}</b><span>${k}</span></div>`).join('');
+        barras = bar('Vida', e.vida, '#e03030') + bar('Sanidade', e.san, '#8a5cf0') + bar('Esforço', e.esf, '#f0a030');
+        pericias = Object.entries(e.pericias || {}).filter(([k, v]) => v && v.treinada).map(([k]) => `<span class="pv-chip">${esc(k)}</span>`).join('');
+        habs = (e.habilidadesPersonagem || []).map(h => ({ nome: h.nome, desc: h.desc }));
+        const rit = (e.rituaisPersonagem || []).map(r => `<span class="pv-chip">${esc(r.nome)}${r.circulo ? ' · ' + r.circulo + 'º' : ''}</span>`).join('');
+        if (rit) extra += `<div><div class="pv-sec">Rituais</div><div class="pv-chips">${rit}</div></div>`;
+        const inv = (e.inventario || []).map(i => `<span class="pv-chip">${esc(i.nome || i.item || '')}</span>`).filter(x => x.indexOf('></span>') < 0).join('');
+        if (inv) extra += `<div><div class="pv-sec">Inventário</div><div class="pv-chips">${inv}</div></div>`;
+    }
+    const habHtml = habs.length ? habs.slice(0, 12).map(h => `<div class="pv-hab"><b>${esc(h.nome)}</b>${h.desc ? '<p>' + esc(cut(h.desc, 170)) + '</p>' : ''}</div>`).join('') : '<div class="pv-vazio">Nenhuma habilidade.</div>';
+    return `<div class="pv-id"><div class="pv-foto" style="${foto ? `background-image:url('${String(foto).replace(/'/g, '%27')}')` : ''}">${foto ? '' : '☠'}</div>
+        <div><div class="pv-nome">${esc(f.nome || 'Agente sem nome')}${f.codinome ? ' <small style="font-size:.6em;color:#8aa4c0">“' + esc(f.codinome) + '”</small>' : ''}</div><div class="pv-sub">${chips.map(c => `<span class="pv-chip">${esc(c)}</span>`).join('')}</div></div></div>
+        <div><div class="pv-sec">Atributos</div><div class="pv-attrs">${atrs}</div></div>
+        <div><div class="pv-sec">Recursos</div><div class="pv-bars">${barras}</div></div>
+        <div class="pv-cols"><div><div class="pv-sec">${vig ? 'Perícias acima de d4' : 'Perícias treinadas'}</div><div class="pv-chips">${pericias || '<span class="pv-vazio">—</span>'}</div></div>${extra ? '' : ''}</div>
+        <div><div class="pv-sec">Habilidades</div>${habHtml}</div>${extra}`;
 }
 
 function fecharModalReceberFicha() {
@@ -8696,16 +8749,7 @@ async function aceitarFichaCompartilhada() {
     if (window._firebaseDB && usuario) {
         try {
             const agenteRef = window._firebaseRef(window._firebaseDB, `agentes/${usuario}/${novoId}`);
-            await window._firebaseSet(agenteRef, {
-                id:        novaFicha.id,
-                nome:      novaFicha.nome,
-                codinome:  novaFicha.codinome  || '',
-                classe:    novaFicha.classe    || '',
-                origem:    novaFicha.origem    || '',
-                nivel:     novaFicha.nivel     || 1,
-                atributos: novaFicha.atributos || {},
-                fotoCostum: '',
-            });
+            await window._firebaseSet(agenteRef, Object.assign({}, novaFicha, { fotoCostum: '', avatar: '', codinome: novaFicha.codinome || '', classe: novaFicha.classe || '', origem: novaFicha.origem || '', nivel: novaFicha.nivel || 1, atributos: novaFicha.atributos || {} }));
             const estadoRef = window._firebaseRef(window._firebaseDB, `fichas/${novoId}/estado`);
             await window._firebaseSet(estadoRef, novoEstado);
         } catch(e) { console.warn('Erro ao sincronizar ficha recebida no Firebase:', e); }

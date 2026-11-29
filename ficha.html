@@ -2084,6 +2084,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800;900&family=Special+Elite&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/ficha-design.css">
+<link rel="stylesheet" href="css/natal-macabro.css">
 </head>
 <body>
 
@@ -2114,8 +2115,10 @@
               <button onclick="aplicarTema('conhecimento');toggleNavbar()" style="background:rgba(200,150,12,0.15);border:1px solid #c8960c;color:#f5c842;padding:6px 12px;border-radius:4px;font-family:'Oswald',sans-serif;font-size:0.8rem;font-weight:700;cursor:pointer;">Conhecimento</button>
               <button onclick="aplicarTema('energia');toggleNavbar()" style="background:rgba(155,48,217,0.15);border:1px solid #9b30d9;color:#d070ff;padding:6px 12px;border-radius:4px;font-family:'Oswald',sans-serif;font-size:0.8rem;font-weight:700;cursor:pointer;">Energia</button>
               <button onclick="aplicarTema('dossie-investigacao');toggleNavbar()" style="background:rgba(163,38,32,0.15);border:1px solid #a32620;color:#d4453d;padding:6px 12px;border-radius:4px;font-family:'Oswald',sans-serif;font-size:0.8rem;font-weight:700;cursor:pointer;">Dossiê</button>
+              <button onclick="aplicarTema('natal-macabro');toggleNavbar()" style="background:rgba(193,18,31,0.2);border:1px solid #c1121f;color:#efe4dc;padding:6px 12px;border-radius:4px;font-family:'Oswald',sans-serif;font-size:0.8rem;font-weight:700;cursor:pointer;">Natal Macabro</button>
           </div>
           <div style="border-top:1px solid #333;margin-bottom:12px;"></div>
+          <button id="btn-natal-tablet-m" onclick="toggleNavbar();nmAbrirTablet()" style="width:100%;text-align:center;background:#c1121f;border:0;color:#fff;padding:10px;border-radius:4px;font-family:'Oswald',sans-serif;font-size:0.8rem;font-weight:700;letter-spacing:2px;margin-bottom:8px;cursor:pointer;">☠ MODO TABLET</button>
           <button onclick="abrirModalCompartilhar();toggleNavbar()" style="display:block;width:100%;text-align:center;background:transparent;border:1px solid var(--green,#39d353);color:var(--green,#39d353);padding:10px;border-radius:4px;font-family:'Oswald',sans-serif;font-size:0.9rem;font-weight:700;letter-spacing:1px;margin-bottom:8px;cursor:pointer;">🔗 Compartilhar Ficha</button>
           <button id="btn-portrait-mobile" onclick="toggleNavbar();abrirModalPortrait()" style="display:block;width:100%;text-align:center;background:transparent;border:1px solid var(--purple,#9b30d9);color:var(--purple-neon,#d070ff);padding:10px;border-radius:4px;font-family:'Oswald',sans-serif;font-size:0.9rem;font-weight:700;text-decoration:none;letter-spacing:1px;margin-bottom:8px;cursor:pointer;">🎭 Portrait</button>
           <a href="index.html?view=agentes" id="link-voltar-mobile" onclick="toggleNavbar()" style="display:block;width:100%;text-align:center;background:transparent;border:1px solid #333;color:#aaa;padding:10px;border-radius:4px;font-family:'Oswald',sans-serif;font-size:0.9rem;font-weight:700;text-decoration:none;letter-spacing:1px;">← Voltar</a>
@@ -2147,8 +2150,12 @@
                         <div class="td-item" onclick="aplicarTema('dossie-investigacao')" data-tema="dossie-investigacao">
                             <span class="td-swatch" style="background:#a32620;color:#a32620"></span> Dossiê de Investigação
                         </div>
+                        <div class="td-item" onclick="aplicarTema('natal-macabro')" data-tema="natal-macabro">
+                            <span class="td-swatch" style="background:linear-gradient(135deg,#c1121f 50%,#efe4dc 50%);color:#c1121f"></span> Natal Macabro
+                        </div>
                     </div>
                 </div>
+                <button id="btn-natal-tablet" class="btn-voltar" onclick="nmAbrirTablet()">☠ Tablet</button>
                 <button id="btn-portrait" class="btn-voltar" onclick="abrirModalPortrait()"
      style="border-color:var(--purple);color:var(--purple-neon);cursor:pointer;">
     🎭 Portrait
@@ -2787,15 +2794,19 @@
       </div>
 
       <!-- Aparência física -->
+      <div class="desc-grid desc-grid-2">
       <div class="descricao-field">
         <label>Aparência Física</label>
         <textarea rows="2" id="desc-aparencia" oninput="salvarDescricao()" placeholder="Altura, cor dos olhos, cabelo, marcas, cicatrizes visíveis..."></textarea>
       </div>
 
       <div class="descricao-field"><label>Personalidade</label><textarea rows="3" id="desc-personalidade" oninput="salvarDescricao()" placeholder="Como o agente age e pensa..."></textarea></div>
+      </div>
+      <div class="desc-grid desc-grid-3">
       <div class="descricao-field"><label>Ideal</label><textarea rows="2" id="desc-ideal" oninput="salvarDescricao()" placeholder="O que motiva o agente..."></textarea></div>
       <div class="descricao-field"><label>Vínculo</label><textarea rows="2" id="desc-vinculo" oninput="salvarDescricao()" placeholder="Com quem ou o quê o agente se importa..."></textarea></div>
       <div class="descricao-field"><label>Fraqueza / Segredo</label><textarea rows="2" id="desc-fraqueza" oninput="salvarDescricao()" placeholder="O que assombra o agente..."></textarea></div>
+      </div>
 
       <!-- Elemento paranormal -->
       <div class="descricao-field">
@@ -2809,7 +2820,7 @@
         </div>
       </div>
 
-      <div class="descricao-field"><label>História</label><textarea rows="6" id="desc-historia" oninput="salvarDescricao()" placeholder="A história completa do agente, como foi recrutado pela Ordem..."></textarea></div>
+      <div class="descricao-field desc-historia"><label>História</label><textarea rows="6" id="desc-historia" oninput="salvarDescricao()" placeholder="A história completa do agente, como foi recrutado pela Ordem..."></textarea></div>
       <div style="font-size:0.58rem;color:#333;font-family:'Share Tech Mono',monospace;margin-bottom:10px;">▸ A descrição é salva automaticamente conforme você digita.</div>
     </div>
 
@@ -10441,5 +10452,24 @@ if ('serviceWorker' in navigator) {
 
 
 
+<div class="nm-drips" aria-hidden="true"></div>
+<div class="nm-tb" id="nm-tablet">
+  <div class="nm-tb-x"><button onclick="nmTrocarHabs()">Trocar habilidades</button><button onclick="nmTelaCheia()">Tela cheia</button><button onclick="nmFecharTablet()">Fechar ✕</button></div>
+  <div class="nm-stage" id="nm-stage"></div>
+</div>
+<script>
+/* Descrição: caixas de texto que crescem junto com o conteúdo (sem barra de rolagem interna) */
+(function () {
+    function grow(t) { t.style.height = 'auto'; if (t.offsetParent !== null) t.style.height = (t.scrollHeight + 2) + 'px'; }
+    function todas() { return document.querySelectorAll('#aba-descricao .descricao-field textarea'); }
+    window.descAutoGrow = function () { todas().forEach(grow); };
+    document.addEventListener('input', function (e) { if (e.target.matches && e.target.matches('#aba-descricao .descricao-field textarea')) grow(e.target); });
+    window.addEventListener('resize', function () { clearTimeout(window._dgT); window._dgT = setTimeout(window.descAutoGrow, 80); });
+    var _tr = window.trocarAba; if (typeof _tr === 'function') window.trocarAba = function () { var r = _tr.apply(this, arguments); setTimeout(window.descAutoGrow, 30); return r; };
+    var _cd = window.carregarDescricao; if (typeof _cd === 'function') window.carregarDescricao = function () { var r = _cd.apply(this, arguments); setTimeout(window.descAutoGrow, 30); return r; };
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(window.descAutoGrow, 400); });
+})();
+</script>
+<script src="js/natal-macabro.js"></script>
 </body>
 </html>
