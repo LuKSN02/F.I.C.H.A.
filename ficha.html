@@ -2119,6 +2119,7 @@
           </div>
           <div style="border-top:1px solid #333;margin-bottom:12px;"></div>
           <button id="btn-natal-tablet-m" onclick="toggleNavbar();nmAbrirTablet()" style="width:100%;text-align:center;background:#c1121f;border:0;color:#fff;padding:10px;border-radius:4px;font-family:'Oswald',sans-serif;font-size:0.8rem;font-weight:700;letter-spacing:2px;margin-bottom:8px;cursor:pointer;">☠ MODO TABLET</button>
+          <button id="btn-natal-obs-m" onclick="toggleNavbar();nmAbrirObs()" style="width:100%;text-align:center;background:transparent;border:1px solid #c1121f;color:#efe4dc;padding:10px;border-radius:4px;font-family:'Oswald',sans-serif;font-size:0.8rem;font-weight:700;letter-spacing:2px;margin-bottom:8px;cursor:pointer;">☠ PORTRAIT OBS</button>
           <button onclick="abrirModalCompartilhar();toggleNavbar()" style="display:block;width:100%;text-align:center;background:transparent;border:1px solid var(--green,#39d353);color:var(--green,#39d353);padding:10px;border-radius:4px;font-family:'Oswald',sans-serif;font-size:0.9rem;font-weight:700;letter-spacing:1px;margin-bottom:8px;cursor:pointer;">🔗 Compartilhar Ficha</button>
           <button id="btn-portrait-mobile" onclick="toggleNavbar();abrirModalPortrait()" style="display:block;width:100%;text-align:center;background:transparent;border:1px solid var(--purple,#9b30d9);color:var(--purple-neon,#d070ff);padding:10px;border-radius:4px;font-family:'Oswald',sans-serif;font-size:0.9rem;font-weight:700;text-decoration:none;letter-spacing:1px;margin-bottom:8px;cursor:pointer;">🎭 Portrait</button>
           <a href="index.html?view=agentes" id="link-voltar-mobile" onclick="toggleNavbar()" style="display:block;width:100%;text-align:center;background:transparent;border:1px solid #333;color:#aaa;padding:10px;border-radius:4px;font-family:'Oswald',sans-serif;font-size:0.9rem;font-weight:700;text-decoration:none;letter-spacing:1px;">← Voltar</a>
@@ -2156,6 +2157,7 @@
                     </div>
                 </div>
                 <button id="btn-natal-tablet" class="btn-voltar" onclick="nmAbrirTablet()">☠ Tablet</button>
+                <button id="btn-natal-obs" class="btn-voltar" onclick="nmAbrirObs()" title="Portrait para OBS (Natal Macabro)">☠ OBS</button>
                 <button id="btn-portrait" class="btn-voltar" onclick="abrirModalPortrait()"
      style="border-color:var(--purple);color:var(--purple-neon);cursor:pointer;">
     🎭 Portrait
@@ -10454,7 +10456,14 @@ if ('serviceWorker' in navigator) {
 
 <div class="nm-drips" aria-hidden="true"></div>
 <div class="nm-tb" id="nm-tablet">
-  <div class="nm-tb-x"><button onclick="nmTrocarHabs()">Trocar habilidades</button><button onclick="nmTelaCheia()">Tela cheia</button><button onclick="nmFecharTablet()">Fechar ✕</button></div>
+  <div class="nm-bg"></div>
+  <div class="nm-tb-x" id="nm-bar">
+    <button onclick="nmTrocarHabs()" title="Trocar habilidades" aria-label="Trocar habilidades">☰</button>
+    <button onclick="nmSalvarPng()" title="Salvar como imagem (PNG)" aria-label="Salvar como imagem">⬇</button>
+    <button onclick="nmAbrirObs()" title="Portrait para OBS" aria-label="Portrait para OBS">◉</button>
+    <button onclick="nmTelaCheia()" title="Tela cheia" aria-label="Tela cheia">⛶</button>
+    <button class="x" onclick="nmFecharTablet()" title="Fechar" aria-label="Fechar">✕</button>
+  </div>
   <div class="nm-stage" id="nm-stage"></div>
 </div>
 <script>

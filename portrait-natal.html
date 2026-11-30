@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portrait Natal Macabro — F.I.C.H.A.</title>
+<style>
+@font-face { font-family: 'NMEater'; src: url('assets/fonts/eater-latin-400-normal.woff2') format('woff2'); font-display: block; }
+@font-face { font-family: 'NMOswald'; font-weight: 700; src: url('assets/fonts/oswald-latin-700-normal.woff2') format('woff2'); font-display: block; }
+/* Portrait "Natal Macabro" — overlay transparente (OBS 640x400). Fonte de dados: ficha de Ordem 1. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: transparent; overflow: hidden; }
+body { width: 640px; height: 400px; font-family: 'NMEater', Impact, sans-serif; color: #fff; }
+.pv { position: relative; width: 640px; height: 400px; opacity: 0; transition: opacity .8s; }
+.pv.on { opacity: 1; }
+.foto { position: absolute; left: 0; top: 0; width: 330px; height: 360px; background: center top / cover no-repeat;
+    -webkit-mask: linear-gradient(to bottom, #000 62%, transparent 98%), linear-gradient(to right, #000 84%, transparent); -webkit-mask-composite: source-in;
+    mask: linear-gradient(to bottom, #000 62%, transparent 98%) intersect, linear-gradient(to right, #000 84%, transparent); mask-composite: intersect; filter: contrast(1.08) saturate(1.05); }
+.foto.vazio { background-image: none; }
+.sangue { position: absolute; left: -30px; bottom: -20px; width: 520px; height: 190px; pointer-events: none; background:
+    radial-gradient(ellipse 60% 70% at 30% 90%, rgba(170,0,14,.8), transparent 70%), radial-gradient(ellipse 45% 60% at 75% 100%, rgba(110,0,10,.85), transparent 70%); mix-blend-mode: multiply; }
+.t { position: absolute; line-height: 1; letter-spacing: .02em; white-space: nowrap; text-transform: uppercase; }
+.nome { left: 292px; top: 96px; font-size: 62px; color: #fff4ee; text-shadow: 0 0 16px rgba(255,60,60,.6), 3px 3px 0 rgba(60,0,6,.85); transform: rotate(-1.5deg); transform-origin: left center; animation: glitch 7s steps(1) infinite; }
+.dr { position: absolute; top: 90%; width: 3px; border-radius: 0 0 3px 3px; background: linear-gradient(#c1121f, #6b000a); transform-origin: top; animation: drip 9s ease-in infinite; }
+.dr::after { content: ''; position: absolute; left: 50%; bottom: -4px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: #8b000c; }
+.vida { left: 286px; top: 178px; font-size: 70px; color: #ff2a2a; text-shadow: 0 0 14px rgba(255,40,40,.9), 0 0 34px rgba(255,20,20,.55), 3px 3px 0 rgba(0,0,0,.55); transform: rotate(-2.5deg); }
+.rot { position: absolute; font: 700 14px 'NMOswald', 'Arial Narrow', sans-serif; letter-spacing: .2em; color: #efe4dc; text-shadow: 0 2px 0 #000; }
+.rl1 { left: 292px; top: 160px; transform: rotate(-2.5deg); }
+.san { left: 300px; top: 270px; font-size: 38px; color: #efe4dc; text-shadow: 0 0 10px rgba(255,255,255,.4), 2px 2px 0 rgba(0,0,0,.6); transform: rotate(-1.5deg); }
+.esf { left: 440px; top: 270px; font-size: 38px; color: #ff7a3a; text-shadow: 0 0 10px rgba(255,100,40,.55), 2px 2px 0 rgba(0,0,0,.6); transform: rotate(-1.5deg); }
+.rl2 { left: 304px; top: 254px; } .rl3 { left: 444px; top: 254px; }
+.stripe { position: absolute; left: 292px; top: 330px; width: 290px; height: 10px; background: repeating-linear-gradient(-45deg, #d0141f 0 8px, #efe4dc 8px 16px); transform: rotate(-1.5deg); box-shadow: 0 0 10px rgba(0,0,0,.6); clip-path: polygon(0 10%, 4% 0, 100% 12%, 97% 100%, 2% 90%); }
+.t.dano { animation: dano .5s steps(2) both; } .t.cura { animation: cura .7s ease both; } .t.baixo { animation: baixo 1.3s ease-in-out infinite; }
+@keyframes dano { 0% { transform: translateX(-6px) rotate(-2.5deg); filter: brightness(2.2); } 50% { transform: translateX(6px) rotate(-2.5deg); } 100% { transform: rotate(-2.5deg); } }
+@keyframes cura { 0% { filter: brightness(2.4) saturate(1.5); } 100% { filter: none; } }
+@keyframes baixo { 50% { opacity: .45; } }
+@keyframes drip { 0% { transform: scaleY(.15); opacity: 0; } 12% { opacity: 1; } 55% { transform: scaleY(1); opacity: 1; } 85% { transform: scaleY(1.08); opacity: 0; } 100% { transform: scaleY(.15); opacity: 0; } }
+@keyframes glitch { 0%, 90%, 94%, 100% { transform: rotate(-1.5deg); } 91% { transform: rotate(-1.5deg) translate(-4px, 1px); text-shadow: 6px 0 #fff, -4px 0 #ff1b1b; } 92% { transform: rotate(-1.2deg) translate(4px, -1px); text-shadow: -6px 0 #fff, 4px 0 #ff1b1b; } }
+.morto .foto { filter: grayscale(1) brightness(.35); transition: filter 2s; }
+.aviso { position: absolute; left: 12px; top: 12px; font: 12px monospace; color: #caa; letter-spacing: .1em; background: rgba(0,0,0,.6); padding: 6px 10px; display: none; }
+@media (prefers-reduced-motion: reduce) { .t, .dr { animation: none !important; } .dr { opacity: 1; } }
+</style>
+</head>
+<body>
+<div class="pv" id="pv">
+    <div class="foto vazio" id="foto"></div>
+    <div class="sangue"></div>
+    <div class="t nome" id="nome">—</div>
+    <div class="rot rl1">VIDA</div><div class="t vida" id="vida">0/0</div>
+    <div class="rot rl2">SANIDADE</div><div class="t san" id="san">0</div>
+    <div class="rot rl3" id="rl3">ESFORÇO</div><div class="t esf" id="esf">0</div>
+    <div class="stripe"></div>
+    <div class="aviso" id="aviso"></div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+    const app = initializeApp({
+        apiKey: "AIzaSyBziPlsUPMpNleC0vezR1UfNXqbjiC9Rws", authDomain: "ficha-op-c9df8.firebaseapp.com",
+        databaseURL: "https://ficha-op-c9df8-default-rtdb.firebaseio.com", projectId: "ficha-op-c9df8",
+        storageBucket: "ficha-op-c9df8.firebasestorage.app", messagingSenderId: "5463680704", appId: "1:5463680704:web:3d6296c296699f4d41af25"
+    });
+    window._fb = { db: getDatabase(app), ref, onValue };
+    window.dispatchEvent(new Event('fb-pronto'));
+</script>
+<script>
+(function () {
+    const $ = id => document.getElementById(id);
+    const q = new URLSearchParams(location.search);
+    const id = q.get('id') || localStorage.getItem('portrait_agente_ativo');
+    const usuario = q.get('usuario') || localStorage.getItem('ficha_user_ativo') || sessionStorage.getItem('ficha_user') || localStorage.getItem('portrait_usuario') || '';
+    const pre = usuario ? usuario + '_' : '';
+    let ag = null, est = null, ant = {}, ouvindo = false;
+
+    function drips(nome) {
+        const el = $('nome'); el.querySelectorAll('.dr').forEach(d => d.remove());
+        const n = Math.max(3, Math.min(8, nome.length)); let s = nome.length * 977 + 13;
+        const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+        for (let i = 0; i < n; i++) { const d = document.createElement('i'); d.className = 'dr'; d.style.cssText = `left:${(6 + (i + r() * .7) * (88 / n)).toFixed(1)}%;height:${(9 + r() * 24).toFixed(0)}px;animation-duration:${(8 + r() * 6).toFixed(1)}s;animation-delay:-${(r() * 8).toFixed(1)}s`; el.appendChild(d); }
+    }
+    function set(el, novo) {
+        const e = $(el), v = String(novo);
+        if (ant[el] !== undefined && ant[el] !== v) { const a = parseInt(v), b = parseInt(ant[el]); e.classList.remove('dano', 'cura'); void e.offsetWidth; if (!isNaN(a) && !isNaN(b)) e.classList.add(a < b ? 'dano' : 'cura'); }
+        ant[el] = v; e.textContent = v;
+    }
+    function render() {
+        if (!ag) return;
+        const e = est || {}, vida = e.vida || { atual: 0, max: 0 }, semSan = !!(e.regraOpc && e.regraOpc.semSan);
+        const foto = ag.fotoCostum || ag.avatar || (() => { try { return localStorage.getItem(pre + 'foto_ficha_' + id) || ''; } catch (x) { return ''; } })();
+        $('foto').style.backgroundImage = foto ? `url("${foto}")` : ''; $('foto').classList.toggle('vazio', !foto);
+        const nome = (ag.codinome || ag.nome || '—'); if ($('nome').dataset.n !== nome) { $('nome').textContent = nome; $('nome').dataset.n = nome; drips(nome); }
+        $('nome').style.fontSize = (nome.length > 9 ? Math.max(30, 62 * 9 / nome.length) : 62) + 'px';
+        set('vida', `${vida.atual}/${vida.max}`);
+        if (semSan) { const d = e.det || { atual: 0 }; set('san', d.atual); $('esf').style.display = 'none'; $('rl3').style.display = 'none'; document.querySelector('.rl2').textContent = 'DETERMINAÇÃO'; }
+        else { set('san', (e.san || { atual: 0 }).atual); set('esf', (e.esf || { atual: 0 }).atual); }
+        $('vida').classList.toggle('baixo', vida.max > 0 && vida.atual / vida.max <= .25 && vida.atual > 0);
+        $('pv').classList.toggle('morto', vida.atual <= 0 && vida.max > 0);
+        $('pv').classList.add('on');
+    }
+    function local() {
+        for (const c of [pre + 'lista_agentes', pre + 'lista_npcs']) { try { const f = JSON.parse(localStorage.getItem(c) || '[]').find(a => String(a.id) === String(id)); if (f) ag = f; } catch (x) {} }
+        try { const s = localStorage.getItem(pre + 'estado_ficha_' + id); if (s) est = JSON.parse(s); } catch (x) {}
+        render();
+    }
+    function ouvir() {
+        if (ouvindo || !window._fb || !id) return; ouvindo = true;
+        const { db, ref, onValue } = window._fb;
+        ['agentes', 'npcs'].forEach(n => { if (usuario) onValue(ref(db, `${n}/${usuario}/${id}`), s => { if (s.exists() && s.val() && s.val().nome) { ag = Object.assign({}, ag, s.val()); render(); } }); });
+        onValue(ref(db, `fichas/${id}/estado`), s => { if (s.exists()) { est = s.val(); render(); } });
+    }
+    window.addEventListener('fb-pronto', ouvir); if (window._fb) ouvir();
+    window.addEventListener('storage', local);
+    local();
+    if (!id) { $('aviso').style.display = 'block'; $('aviso').textContent = 'Abra pelo botão ☠ OBS da ficha (portrait-natal.html?id=SEU_ID&usuario=SEU_USUARIO)'; $('pv').classList.add('on'); }
+})();
+</script>
+</body>
+</html>
