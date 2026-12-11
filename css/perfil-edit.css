@@ -1,0 +1,204 @@
+/* ============================================================
+   JANELA "EDITAR PERFIL" — F.I.C.H.A.
+   Compartilhada por index.html, campanhas.html e homebrew.html.
+   Mesmo vocabulário visual do cartão de perfil (css/perfil-card.css).
+   ============================================================ */
+
+@keyframes perfilEditOverlayIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes perfilEditOverlayOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes perfilEditIn  { from { opacity: 0; transform: translateY(18px) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes perfilEditOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(14px) scale(0.96); } }
+@keyframes perfilEditPainel { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.perfil-edit-overlay {
+    display: none; position: fixed; inset: 0; z-index: 10000;
+    align-items: center; justify-content: center; padding: 16px;
+    background: rgba(3, 4, 8, 0.78);
+    backdrop-filter: blur(10px) saturate(120%);
+    -webkit-backdrop-filter: blur(10px) saturate(120%);
+}
+.perfil-edit-overlay.show    { display: flex; animation: perfilEditOverlayIn 0.2s ease both; }
+.perfil-edit-overlay.closing { display: flex; animation: perfilEditOverlayOut 0.18s ease both; }
+
+.perfil-edit-box {
+    --pe-bg: color-mix(in srgb, var(--tema-bg-dark, #07090d) 55%, #07090d);
+    --pe-line: rgba(255, 255, 255, 0.08);
+    --pe-muted: rgba(255, 255, 255, 0.58);
+    --pe-faint: rgba(255, 255, 255, 0.36);
+    --pe-sans: 'Montserrat', 'Oswald', sans-serif;
+    --pe-mono: 'JetBrains Mono', 'Share Tech Mono', monospace;
+    position: relative; display: flex; flex-direction: column;
+    width: min(520px, 100%);
+    max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px);
+    padding: 0; overflow: hidden;
+    border-radius: 26px;
+    font-family: var(--pe-sans);
+    background:
+        radial-gradient(560px 300px at 100% 0%, rgba(var(--tema-glow-rgb), 0.16), transparent 65%),
+        var(--pe-bg);
+    border: 1px solid rgba(var(--tema-glow-rgb), 0.3);
+    box-shadow: 0 40px 90px -20px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    animation: perfilEditIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.perfil-edit-overlay.closing .perfil-edit-box { animation: perfilEditOut 0.18s cubic-bezier(0.4, 0, 1, 1) both; }
+
+/* ───────────── Prévia: banner + avatar do próprio perfil ───────────── */
+.perfil-edit-preview {
+    position: relative; flex-shrink: 0; height: 112px; overflow: visible;
+    border-radius: 26px 26px 0 0;
+    background: linear-gradient(135deg, var(--tema-primary-dark), #000);
+    background-size: cover; background-position: center;
+    -webkit-mask-image: none; mask-image: none;
+}
+.perfil-edit-preview::before {      /* banner + fade, recortados no raio do modal */
+    content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
+    background: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, transparent 40%, var(--pe-bg) 100%);
+}
+.perfil-edit-preview-banner { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.perfil-edit-preview-avatar {
+    position: absolute; z-index: 3; left: 24px; bottom: -34px;
+    width: 76px; height: 76px; border-radius: 50%; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    border: 4px solid var(--pe-bg);
+    background: linear-gradient(135deg, var(--tema-primary-dark), #0b0d14);
+    color: var(--tema-primary-light); font: 700 1.5rem 'Oswald', sans-serif;
+    box-shadow: 0 0 0 2px rgba(var(--tema-glow-rgb), 0.55), 0 14px 26px -10px rgba(0, 0, 0, 0.85);
+}
+.perfil-edit-preview-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ───────────── Cabeçalho e abas ───────────── */
+.perfil-edit-header { position: relative; flex-shrink: 0; padding: 10px 24px 0; }
+.perfil-edit-title {
+    min-height: 40px; margin-left: 100px; display: flex; align-items: center;
+    font: 600 1.45rem 'Oswald', sans-serif; letter-spacing: 0.3px; color: #fff;
+}
+.perfil-edit-abas {
+    display: flex; gap: 4px; margin: 18px 0 0; padding: 4px; overflow-x: auto;
+    border-radius: 16px; background: rgba(0, 0, 0, 0.3); border: 1px solid var(--pe-line);
+}
+.perfil-edit-aba {
+    flex: 1; padding: 9px 14px; border-radius: 12px; cursor: pointer; text-align: center;
+    font: 600 0.82rem var(--pe-sans); letter-spacing: 0; text-transform: none; white-space: nowrap; user-select: none;
+    color: var(--pe-muted); transition: color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.perfil-edit-aba:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
+.perfil-edit-aba.ativa {
+    color: #fff; background: var(--tema-primary);
+    box-shadow: 0 8px 20px -8px rgba(var(--tema-glow-rgb), 0.85);
+}
+
+/* ───────────── Conteúdo ───────────── */
+.perfil-edit-body { flex: 1; overflow-y: auto; padding: 22px 24px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.14) transparent; }
+.perfil-edit-painel { display: none; }
+.perfil-edit-painel.ativo { display: block; animation: perfilEditPainel 0.22s ease both; }
+
+.perfil-edit-field { margin-bottom: 20px; }
+.perfil-edit-field:last-child { margin-bottom: 0; }
+.perfil-edit-label, .perfil-edit-tema-label {
+    display: flex; align-items: center; gap: 6px; margin-bottom: 8px; opacity: 1;
+    font: 600 0.8rem var(--pe-sans); letter-spacing: 0.01em; text-transform: none; color: rgba(255, 255, 255, 0.82);
+}
+.perfil-edit-input, .perfil-edit-textarea {
+    width: 100%; box-sizing: border-box; outline: none; resize: vertical;
+    padding: 12px 15px; border-radius: 14px;
+    background: rgba(0, 0, 0, 0.32); border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff; font: 500 0.94rem var(--pe-sans);
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.perfil-edit-input::placeholder, .perfil-edit-textarea::placeholder { color: var(--pe-faint); }
+.perfil-edit-input:focus, .perfil-edit-textarea:focus {
+    border-color: rgba(var(--tema-glow-rgb), 0.65); background: rgba(0, 0, 0, 0.42);
+    box-shadow: 0 0 0 4px rgba(var(--tema-glow-rgb), 0.14);
+}
+.perfil-edit-textarea { min-height: 96px; line-height: 1.6; }
+.perfil-edit-counter { margin-top: 6px; text-align: right; font: 400 0.72rem var(--pe-mono); letter-spacing: 0; color: var(--pe-faint); }
+.perfil-edit-ajuda { margin: 0 0 12px; text-align: left; font: 400 0.78rem/1.5 var(--pe-sans); letter-spacing: 0; color: var(--pe-muted); opacity: 1; }
+.perfil-edit-counter.perfil-edit-ajuda { margin: 6px 0 0; font-family: var(--pe-sans); }
+
+/* Seletores de cor */
+.perfil-edit-cor-row, .perfil-edit-tema-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+.perfil-edit-cor-btn {
+    position: relative; flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; cursor: pointer;
+    border: 2px solid rgba(0, 0, 0, 0.45); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+.perfil-edit-cor-btn:hover { transform: scale(1.12); }
+.perfil-edit-cor-btn.ativa { transform: none; border-color: var(--pe-bg); box-shadow: 0 0 0 2px #fff; }
+.perfil-edit-cor-btn.ativa::after {
+    content: '✓'; position: absolute; inset: 0; display: grid; place-items: center;
+    font: 700 0.76rem var(--pe-sans); color: #fff; text-shadow: 0 0 4px rgba(0, 0, 0, 0.9);
+}
+.perfil-edit-tema-btn {
+    position: relative; flex-shrink: 0; width: 44px; height: 44px; border-radius: 14px; cursor: pointer;
+    border: 2px solid rgba(0, 0, 0, 0.4); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16);
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+.perfil-edit-tema-btn:hover { transform: translateY(-2px); }
+.perfil-edit-tema-btn.ativa { transform: none; border-color: var(--pe-bg); box-shadow: 0 0 0 2px #fff; }
+.perfil-edit-tema-btn.ativa::after {
+    content: '✓'; position: absolute; inset: 0; border-radius: 11px; display: grid; place-items: center;
+    font: 700 0.9rem var(--pe-sans); color: #fff; text-shadow: 0 0 5px rgba(0, 0, 0, 0.9);
+}
+.perfil-edit-cor-btn:focus-visible, .perfil-edit-tema-btn:focus-visible, .perfil-edit-aba:focus-visible { outline: 2px solid var(--tema-primary-light); outline-offset: 2px; }
+
+/* Aba Conta */
+.perfil-edit-conta-info {
+    margin-bottom: 16px; padding: 6px 16px; border-radius: 18px;
+    background: rgba(255, 255, 255, 0.04); border: 1px solid var(--pe-line);
+}
+.perfil-edit-conta-linha {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 0; border-bottom: 1px solid var(--pe-line); font-size: 0.84rem;
+}
+.perfil-edit-conta-linha:last-child { border-bottom: 0; }
+.perfil-edit-conta-chave { font: 500 0.82rem var(--pe-sans); color: var(--pe-muted); }
+.perfil-edit-conta-valor { font: 500 0.86rem var(--pe-mono); color: #fff; }
+.perfil-edit-danger-btn {
+    width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px; border-radius: 14px; cursor: pointer;
+    background: rgba(255, 90, 90, 0.08); border: 1px solid rgba(255, 100, 100, 0.32);
+    color: #ff9a9a; font: 700 0.86rem var(--pe-sans); letter-spacing: 0;
+    transition: background 0.18s, border-color 0.18s;
+}
+.perfil-edit-danger-btn svg { width: 16px; height: 16px; }
+.perfil-edit-danger-btn:hover { background: rgba(255, 90, 90, 0.16); border-color: rgba(255, 120, 120, 0.6); }
+
+/* ───────────── Rodapé ───────────── */
+.perfil-edit-footer {
+    flex-shrink: 0; display: flex; justify-content: flex-end; gap: 10px;
+    padding: 16px 24px 20px; border-top: 1px solid var(--pe-line);
+    background: rgba(0, 0, 0, 0.22);
+}
+.perfil-edit-btn-ok, .perfil-edit-btn-cancel {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 22px; border-radius: 14px; cursor: pointer;
+    font: 700 0.86rem var(--pe-sans); letter-spacing: 0; transition: background 0.18s, border-color 0.18s, transform 0.15s, box-shadow 0.18s;
+}
+.perfil-edit-btn-ok svg { width: 16px; height: 16px; }
+.perfil-edit-btn-ok {
+    border: 0; color: #fff; background: var(--tema-primary);
+    box-shadow: 0 10px 24px -8px rgba(var(--tema-glow-rgb), 0.9);
+}
+.perfil-edit-btn-ok::before { display: none; }
+.perfil-edit-btn-ok:hover { background: var(--tema-primary-light); transform: translateY(-1px); filter: none; box-shadow: 0 12px 28px -8px rgba(var(--tema-glow-rgb), 0.95); }
+.perfil-edit-btn-cancel { background: transparent; border: 1px solid rgba(255, 255, 255, 0.16); color: var(--pe-muted); }
+.perfil-edit-btn-cancel:hover { border-color: rgba(255, 255, 255, 0.34); color: #fff; background: rgba(255, 255, 255, 0.05); }
+.perfil-edit-btn-ok:focus-visible, .perfil-edit-btn-cancel:focus-visible, .perfil-edit-danger-btn:focus-visible { outline: 2px solid var(--tema-primary-light); outline-offset: 2px; }
+
+@media (max-width: 520px) {
+    .perfil-edit-overlay { padding: 10px; }
+    .perfil-edit-box { border-radius: 22px; }
+    .perfil-edit-preview { height: 96px; border-radius: 22px 22px 0 0; }
+    .perfil-edit-preview-avatar { left: 18px; width: 68px; height: 68px; bottom: -30px; }
+    .perfil-edit-header { padding: 8px 18px 0; }
+    .perfil-edit-title { margin-left: 88px; font-size: 1.25rem; }
+    .perfil-edit-body { padding: 18px; }
+    .perfil-edit-footer { padding: 14px 18px 18px; }
+    .perfil-edit-btn-ok { flex: 1; white-space: nowrap; padding-left: 14px; padding-right: 14px; }
+    .perfil-edit-btn-cancel { flex: 0 0 auto; padding-left: 18px; padding-right: 18px; }
+    .perfil-edit-aba { padding: 9px 8px; }
+    .perfil-edit-input, .perfil-edit-textarea { font-size: 16px; }   /* evita zoom no iOS */
+}
+@media (prefers-reduced-motion: reduce) {
+    .perfil-edit-box, .perfil-edit-overlay.show, .perfil-edit-painel.ativo { animation: none; }
+}

@@ -1929,6 +1929,8 @@ body { transition: background 0.5s ease; }
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800;900&family=Special+Elite&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/ficha-design.css">
+<link rel="stylesheet" href="css/perfil-card.css">
+<link rel="stylesheet" href="css/perfil-edit.css">
 </head>
 <body>
 
@@ -2008,7 +2010,7 @@ body { transition: background 0.5s ease; }
           </div>
           <div style="border-top:1px solid #333;margin-bottom:12px;"></div>
           <button onclick="abrirPainelPerfil(event);toggleNavbar()" style="width:100%;background:transparent;border:1px solid var(--tema-primary,#3a7bd5);color:var(--tema-primary-light,#7ab3f5);padding:10px;border-radius:4px;font-family:'Oswald',sans-serif;font-size:0.9rem;font-weight:700;cursor:pointer;letter-spacing:1px;">👤 Ver Perfil</button>
-          <button onclick="fazerLogout();toggleNavbar()" style="width:100%;background:transparent;border:1px solid #552222;color:#ff6666;padding:10px;border-radius:4px;font-family:'Oswald',sans-serif;font-size:0.9rem;font-weight:700;cursor:pointer;letter-spacing:1px;margin-top:8px;">✕ Sair</button>
+          <button onclick="fazerLogout();toggleNavbar()" style="width:100%;background:transparent;border:1px solid #552222;color:#ff6666;padding:10px;border-radius:4px;font-family:'Oswald',sans-serif;font-size:0.9rem;font-weight:700;cursor:pointer;letter-spacing:1px;margin-top:8px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Sair</button>
       </div>
     </div>
     <div class="d-none d-lg-flex align-items-center flex-shrink-0" style="justify-content:flex-end;">
@@ -4940,10 +4942,10 @@ document.getElementById('modal-compartilhar').addEventListener('click', function
 
     <!-- Banner -->
     <div class="perfil-banner" id="perfil-banner" onclick="perfilClicarBanner()">
-      <div class="perfil-banner-edit">📷 Alterar banner</div>
+      <div class="perfil-banner-edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Alterar banner</div>
       <div class="perfil-top-actions">
-        <button class="perfil-top-btn primary" onclick="event.stopPropagation();abrirEditPerfil('bio')">✎ Editar Perfil</button>
-        <button class="perfil-top-btn danger" onclick="event.stopPropagation();fazerLogout()">✕ Sair</button>
+        <button class="perfil-top-btn primary" onclick="event.stopPropagation();abrirEditPerfil('bio')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Editar perfil</button>
+        <button class="perfil-top-btn danger" onclick="event.stopPropagation();fazerLogout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Sair</button>
       </div>
     </div>
 
@@ -4951,7 +4953,7 @@ document.getElementById('modal-compartilhar').addEventListener('click', function
     <div class="perfil-avatar-wrap" id="perfil-avatar-wrap" onclick="event.stopPropagation();perfilClicarAvatar()">
       <div class="perfil-avatar" id="perfil-avatar-img">
         <span id="perfil-avatar-iniciais"></span>
-        <div class="perfil-avatar-edit">📷</div>
+        <div class="perfil-avatar-edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
       </div>
     </div>
     <div class="perfil-status-dot" id="perfil-status-dot" title="Online"></div>
@@ -4986,7 +4988,7 @@ document.getElementById('modal-compartilhar').addEventListener('click', function
       <!-- Membro desde + Atividade, lado a lado -->
       <div class="perfil-meta-strip">
         <div class="perfil-membro-section" id="perfil-membro-section">
-          <div class="perfil-membro-icon">📅</div>
+          <div class="perfil-membro-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
           <div class="perfil-membro-info">
             <div class="perfil-membro-label">Membro desde</div>
             <div class="perfil-membro-desde" id="perfil-membro-desde">—</div>
@@ -5005,7 +5007,7 @@ document.getElementById('modal-compartilhar').addEventListener('click', function
       <!-- Cor de destaque da borda do avatar -->
       <hr class="perfil-divider">
       <div class="perfil-cor-row">
-        <span class="perfil-cor-label">Borda</span>
+        <span class="perfil-cor-label">Cor da borda</span>
         <div class="cor-btn" data-cor="#3a7bd5" style="background:#3a7bd5" onclick="aplicarCorBorda(this)" title="Azul"></div>
         <div class="cor-btn" data-cor="#cc1111" style="background:#cc1111" onclick="aplicarCorBorda(this)" title="Vermelho"></div>
         <div class="cor-btn" data-cor="#9b30d9" style="background:#9b30d9" onclick="aplicarCorBorda(this)" title="Roxo"></div>
@@ -5030,7 +5032,7 @@ document.getElementById('modal-compartilhar').addEventListener('click', function
 
     <!-- Header -->
     <div class="perfil-edit-header">
-      <div class="perfil-edit-title" id="perfil-edit-title-nome">Editar Perfil</div>
+      <div class="perfil-edit-title" id="perfil-edit-title-nome">Editar perfil</div>
 
       <!-- Abas -->
       <div class="perfil-edit-abas">
@@ -5046,30 +5048,30 @@ document.getElementById('modal-compartilhar').addEventListener('click', function
       <!-- ABA: Perfil -->
       <div class="perfil-edit-painel ativo" id="perfil-edit-painel-perfil">
         <div class="perfil-edit-field">
-          <div class="perfil-edit-label">✎ Apelido de exibição</div>
+          <div class="perfil-edit-label">Apelido de exibição</div>
           <input type="text" class="perfil-edit-input" id="perfil-edit-nickname" maxlength="24" placeholder="Ex: Lucas Mestre"
             onkeydown="if(event.key==='Enter')salvarEditPerfil();if(event.key==='Escape')fecharEditPerfil();">
-          <div class="perfil-edit-counter" id="perfil-edit-nickname-counter" style="text-align:left;opacity:0.75;">Seu @usuário de login não muda — isso é só o nome exibido.</div>
+          <div id="perfil-edit-nickname-counter" class="perfil-edit-counter perfil-edit-ajuda">Seu @usuário de login não muda — isso é só o nome exibido.</div>
         </div>
         <div class="perfil-edit-field">
-          <div class="perfil-edit-label">💬 Recado / Status</div>
+          <div class="perfil-edit-label">Recado</div>
           <input type="text" class="perfil-edit-input" id="perfil-edit-status" maxlength="60" placeholder="Ex: O medo é real..."
             onkeydown="if(event.key==='Enter')salvarEditPerfil();if(event.key==='Escape')fecharEditPerfil();">
         </div>
         <div class="perfil-edit-field">
-          <div class="perfil-edit-label">⚑ Pronomes</div>
+          <div class="perfil-edit-label">Pronomes</div>
           <input type="text" class="perfil-edit-input" id="perfil-edit-pronomes" maxlength="30" placeholder="Ex: ele/dele"
             onkeydown="if(event.key==='Enter')salvarEditPerfil();if(event.key==='Escape')fecharEditPerfil();">
         </div>
         <div class="perfil-edit-field">
-          <div class="perfil-edit-label">▸ Sobre mim</div>
+          <div class="perfil-edit-label">Sobre mim</div>
           <textarea class="perfil-edit-textarea" id="perfil-edit-bio" maxlength="280" placeholder="Fale um pouco sobre você..."
             oninput="document.getElementById('perfil-edit-bio-counter').textContent = this.value.length + '/280'"
             onkeydown="if(event.key==='Escape')fecharEditPerfil();"></textarea>
           <div class="perfil-edit-counter" id="perfil-edit-bio-counter">0/280</div>
         </div>
         <div class="perfil-edit-field">
-          <div class="perfil-edit-label">◐ Cor da borda do avatar</div>
+          <div class="perfil-edit-label">Cor da borda do avatar</div>
           <div class="perfil-edit-cor-row" id="perfil-edit-cor-row">
             <div class="perfil-edit-cor-btn" data-cor="#3a7bd5" style="background:#3a7bd5" onclick="selecionarCorEdit(this)" title="Azul"></div>
             <div class="perfil-edit-cor-btn" data-cor="#cc1111" style="background:#cc1111" onclick="selecionarCorEdit(this)" title="Vermelho"></div>
@@ -5086,8 +5088,8 @@ document.getElementById('modal-compartilhar').addEventListener('click', function
       <!-- ABA: Aparência -->
       <div class="perfil-edit-painel" id="perfil-edit-painel-aparencia">
         <div class="perfil-edit-field">
-          <div class="perfil-edit-tema-label">◈ Cor de destaque do card</div>
-          <p style="font-size:0.72rem;color:#555;margin-bottom:10px;font-family:'Share Tech Mono',monospace;">Personaliza a accent color do seu perfil — afeta status, labels e divisores.</p>
+          <div class="perfil-edit-tema-label">Cor de destaque do cartão</div>
+          <p class="perfil-edit-ajuda">Muda a cor do recado, dos ícones e dos destaques do seu cartão.</p>
           <div class="perfil-edit-tema-row" id="perfil-edit-tema-row">
             <div class="perfil-edit-tema-btn" data-accent="#3a7bd5" style="background:linear-gradient(135deg,#3a7bd5,#0d2a5e)" onclick="selecionarAccentEdit(this)" title="Medo (Azul)"></div>
             <div class="perfil-edit-tema-btn" data-accent="#cc1111" style="background:linear-gradient(135deg,#cc1111,#5a0000)" onclick="selecionarAccentEdit(this)" title="Sangue (Vermelho)"></div>
@@ -5121,14 +5123,14 @@ document.getElementById('modal-compartilhar').addEventListener('click', function
             <span class="perfil-edit-conta-valor" id="conta-campanha-display">—</span>
           </div>
         </div>
-        <button class="perfil-edit-danger-btn" onclick="event.stopPropagation();fecharEditPerfil();fazerLogout();">⚠ Sair da conta</button>
+        <button class="perfil-edit-danger-btn" onclick="event.stopPropagation();fecharEditPerfil();fazerLogout();"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Sair da conta</button>
       </div>
 
     </div>
 
     <div class="perfil-edit-footer">
       <button class="perfil-edit-btn-cancel" onclick="fecharEditPerfil()">Cancelar</button>
-      <button class="perfil-edit-btn-ok" onclick="salvarEditPerfil()">✔ Salvar Alterações</button>
+      <button class="perfil-edit-btn-ok" onclick="salvarEditPerfil()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Salvar alterações</button>
     </div>
   </div>
 </div>
@@ -5404,9 +5406,9 @@ async function _renderPainel(usuario, perfil) {
     }
     const iniciais = usuario.substring(0,2).toUpperCase();
     if (fotoSalva) {
-        avatarEl.innerHTML = `<img src="${fotoSalva}" alt="avatar"><div class="perfil-avatar-edit">📷</div>`;
+        avatarEl.innerHTML = `<img src="${fotoSalva}" alt="avatar"><div class="perfil-avatar-edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>`;
     } else {
-        avatarEl.innerHTML = `<span>${iniciais}</span><div class="perfil-avatar-edit">📷</div>`;
+        avatarEl.innerHTML = `<span>${iniciais}</span><div class="perfil-avatar-edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>`;
     }
 
     // Borda colorida
@@ -5456,7 +5458,7 @@ async function _renderPainel(usuario, perfil) {
     const membroEl = document.getElementById('perfil-membro-desde');
     const dataEntrada = perfil.dataEntrada || new Date().toLocaleDateString('pt-BR');
     if (!perfil.dataEntrada) { perfil.dataEntrada = dataEntrada; _setPerfilLocal(perfil); }
-    membroEl.textContent = '▸ Membro desde ' + dataEntrada;
+    membroEl.textContent = dataEntrada;
 
     // Accent color personalizada do card
     const cardEl = document.getElementById('perfil-card');
@@ -5509,6 +5511,34 @@ window.abrirEditPerfil = function(campoFoco) {
 
     // Volta para a primeira aba
     mudarAbaEdit('perfil');
+
+    // Prévia no topo: copia banner e avatar do cartão de perfil
+    try {
+        const pv   = document.getElementById('perfil-edit-preview');
+        const bn   = document.getElementById('perfil-banner');
+        const pvAv = document.getElementById('perfil-edit-preview-avatar');
+        const av   = document.getElementById('perfil-avatar-img');
+        if (pv && bn) {
+            pv.style.backgroundImage = bn.style.backgroundImage || '';
+            pv.querySelectorAll('.perfil-edit-preview-banner').forEach(e => e.remove());
+            const gif = bn.querySelector('.banner-img-animado');
+            if (gif && gif.src) {
+                const img = document.createElement('img');
+                img.className = 'perfil-edit-preview-banner'; img.alt = ''; img.src = gif.src;
+                pv.prepend(img);
+            }
+        }
+        if (pvAv && av) {
+            pvAv.textContent = '';
+            const im = av.querySelector('img');
+            if (im && im.src) {
+                const img = document.createElement('img'); img.alt = ''; img.src = im.src; pvAv.appendChild(img);
+            } else {
+                const ini = document.getElementById('perfil-avatar-iniciais');
+                pvAv.textContent = ini ? ini.textContent : '';
+            }
+        }
+    } catch (e) {}
 
     overlay.classList.add('show');
 
@@ -5662,7 +5692,7 @@ if (animado) {
                 const perfil = _getPerfilLocal(); perfil.foto = resultDataUrl; perfil.fotoAnimada = isAnim; _setPerfilLocal(perfil);
                 await _salvarPerfilFirebase(perfil); await atualizarAvatar();
                 const avatarEl = document.getElementById('perfil-avatar-img');
-                if (avatarEl) avatarEl.innerHTML = `<img src="${resultDataUrl}" alt="avatar"><div class="perfil-avatar-edit">📷</div>`;
+                if (avatarEl) avatarEl.innerHTML = `<img src="${resultDataUrl}" alt="avatar"><div class="perfil-avatar-edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>`;
             });
             document.getElementById('input-foto-perfil').value = '';
             return;
@@ -5687,7 +5717,7 @@ window.confirmarCrop = async function() {
     await _salvarPerfilFirebase(perfil);
     await atualizarAvatar(); window.cancelarCrop();
     const avatarEl = document.getElementById('perfil-avatar-img');
-    if (avatarEl) avatarEl.innerHTML = `<img src="${dataUrl}" alt="avatar"><div class="perfil-avatar-edit">📷</div>`;
+    if (avatarEl) avatarEl.innerHTML = `<img src="${dataUrl}" alt="avatar"><div class="perfil-avatar-edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>`;
 };
 window.cancelarCrop = function() {
     document.getElementById('crop-overlay').classList.remove('show');
