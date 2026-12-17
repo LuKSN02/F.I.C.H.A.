@@ -1,0 +1,146 @@
+/* Temas do site (copiados de ficha.html) para a Mesa Virtual */
+/* DEFAULT */
+    :root {
+        --tema-primary:        #3a7bd5;
+        --tema-primary-light:  #7ab3f5;
+        --tema-primary-dark:   #0d2a5e;
+        --tema-bg-body1:       #050d1a;
+        --tema-bg-body2:       #000508;
+        --tema-glow-rgb:       58,123,213;
+        --tema-glow-light-rgb: 122,179,245;
+        --purple:      #3a7bd5;
+        --purple-neon: #7ab3f5;
+        --purple-dark: #0d2a5e;
+        --purple-glow: rgba(58,123,213,0.45);
+        --bg:          #050d1a;
+        --card:        #091628;
+        --border:      #1a3a6e;
+        --text-dim:    #6a8aaa;
+        /* ── cores fixas (independentes de tema) ── */
+        --red:         #e84040;
+        --red-dark:    #7a0000;
+        --orange:      #f5a623;
+        --green:       #39d353;
+        --yellow:      #f5c842;
+
+        /* ── design tokens: raio, sombra, vidro ── */
+        --r-sm: 8px;
+        --r-md: 12px;
+        --r-lg: 18px;
+        --shadow-card: 0 1px 2px rgba(0,0,0,0.4), 0 8px 28px -8px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.03);
+        --shadow-card-hover: 0 1px 2px rgba(0,0,0,0.4), 0 12px 36px -10px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.04);
+        --shadow-pop: 0 4px 16px -4px rgba(var(--tema-glow-rgb,138,43,226),0.35);
+        --glass: rgba(255,255,255,0.015);
+        --hairline: rgba(255,255,255,0.06);
+    }
+:root[data-tema="medo"] {
+        --tema-primary:        #3a7bd5;
+        --tema-primary-light:  #7ab3f5;
+        --tema-primary-dark:   #0d2a5e;
+        --tema-bg-body1:       #050d1a;
+        --tema-bg-body2:       #000508;
+        --tema-glow-rgb:       58,123,213;
+        --tema-glow-light-rgb: 122,179,245;
+        --purple:      #3a7bd5;
+        --purple-neon: #7ab3f5;
+        --purple-dark: #0d2a5e;
+        --purple-glow: rgba(58,123,213,0.45);
+        --bg:          #050d1a;
+        --card:        #091628;
+        --border:      #1a3a6e;
+        --text-dim:    #6a8aaa;
+    }
+:root[data-tema="sangue"] {
+        --tema-primary:        #cc1111;
+        --tema-primary-light:  #ff4444;
+        --tema-primary-dark:   #5a0000;
+        --tema-bg-body1:       #0f0000;
+        --tema-bg-body2:       #000000;
+        --tema-glow-rgb:       204,17,17;
+        --tema-glow-light-rgb: 255,68,68;
+        --purple:      #cc1111;
+        --purple-neon: #ff4444;
+        --purple-dark: #5a0000;
+        --purple-glow: rgba(204,17,17,0.45);
+        --bg:          #0f0000;
+        --card:        #1a0000;
+        --border:      #5a0000;
+        --text-dim:    #884444;
+    }
+:root[data-tema="morte"] {
+        --tema-primary:        #888888;
+        --tema-primary-light:  #cccccc;
+        --tema-primary-dark:   #333333;
+        --tema-bg-body1:       #0a0a0a;
+        --tema-bg-body2:       #000000;
+        --tema-glow-rgb:       136,136,136;
+        --tema-glow-light-rgb: 204,204,204;
+        --purple:      #888888;
+        --purple-neon: #cccccc;
+        --purple-dark: #333333;
+        --purple-glow: rgba(136,136,136,0.35);
+        --bg:          #0a0a0a;
+        --card:        #111111;
+        --border:      #2a2a2a;
+        --text-dim:    #666666;
+    }
+:root[data-tema="conhecimento"] {
+        --tema-primary:        #c8960c;
+        --tema-primary-light:  #f5c842;
+        --tema-primary-dark:   #5a4000;
+        --tema-bg-body1:       #110e00;
+        --tema-bg-body2:       #000000;
+        --tema-glow-rgb:       200,150,12;
+        --tema-glow-light-rgb: 245,200,66;
+        --purple:      #c8960c;
+        --purple-neon: #f5c842;
+        --purple-dark: #5a4000;
+        --purple-glow: rgba(200,150,12,0.45);
+        --bg:          #110e00;
+        --card:        #1a1500;
+        --border:      #5a4000;
+        --text-dim:    #886a20;
+    }
+:root[data-tema="energia"] {
+        --tema-primary:        #9b30d9;
+        --tema-primary-light:  #d070ff;
+        --tema-primary-dark:   #3a0063;
+        --tema-bg-body1:       #0a0014;
+        --tema-bg-body2:       #000000;
+        --tema-glow-rgb:       155,48,217;
+        --tema-glow-light-rgb: 208,112,255;
+        --purple:      #9b30d9;
+        --purple-neon: #d070ff;
+        --purple-dark: #3a0063;
+        --purple-glow: rgba(155,48,217,0.45);
+        --bg:          #0a0014;
+        --card:        #110020;
+        --border:      #3a0063;
+        --text-dim:    #7744aa;
+    }
+:root[data-tema="dossie-investigacao"] {
+        --tema-primary:        #a32620;
+        --tema-primary-light:  #d4453d;
+        --tema-primary-dark:   #5a0000;
+        --tema-bg-body1:       #1d1712;
+        --tema-bg-body2:       #0c0a08;
+        --tema-glow-rgb:       163,38,32;
+        --tema-glow-light-rgb: 212,69,61;
+        --purple:      #a32620;
+        --purple-neon: #d4453d;
+        --purple-dark: #5a0000;
+        --purple-glow: rgba(163,38,32,0.45);
+        --bg:          #171310;
+        --card:        #1d1712;
+        --border:      rgba(163,38,32,0.22);
+        --text-dim:    #8a8272;
+        /* tokens exclusivos do tema */
+        --dossie-paper:    #e8dfc4;
+        --dossie-paper-2:  #ded2ac;
+        --dossie-ink:      #2b2620;
+        --dossie-ink-dim:  #6b6152;
+        --dossie-pin:      #b0aca4;
+        --dossie-text:     #d8d0bd;
+        --dossie-font-title: 'Special Elite', 'Oswald', sans-serif;
+        --dossie-font-body:  'Courier Prime', 'Share Tech Mono', monospace;
+    }

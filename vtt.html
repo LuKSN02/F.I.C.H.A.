@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#050d1a">
+<title>VTT Ordem Paranormal</title>
+<meta name="claude:search" content="Mesa virtual de RPG para Ordem Paranormal integrada ao site F.I.C.H.A. Mapas 2D e 3D com portas, lanternas, névoa de guerra, tokens ligados às fichas, iniciativa, chat de dados, mural de investigação com fios e gerador de handouts. Visual escuro com os temas do site.">
+<link rel="icon" type="image/gif" href="assets/img/ui/ordem-paranormal-enigma-do-medo.gif">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Share+Tech+Mono&family=Special+Elite&family=Oswald:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/vtt-temas.css">
+<link rel="stylesheet" href="css/vtt.css">
+<script>try{document.documentElement.setAttribute('data-tema',localStorage.getItem('ficha_tema')||'medo')}catch(e){}</script>
+</head>
+<body>
+<canvas id="chuva"></canvas>
+<div id="app">
+  <header id="top"></header>
+  <main id="views">
+    <section class="view" id="v-mesa">
+      <div id="stage">
+        <canvas id="c2d"></canvas>
+        <div id="c3dwrap"></div>
+        <canvas id="fxc"></canvas>
+        <div id="fade"></div>
+        <div id="mesaTools"></div>
+        <div id="ordemIni"></div>
+        <div id="hud"></div>
+        <div id="dica"></div>
+      </div>
+    </section>
+    <section class="view" id="v-mural">
+      <div id="mural">
+        <div id="mundo"><svg id="fios" xmlns="http://www.w3.org/2000/svg"></svg></div>
+        <div id="mTools"></div>
+        <div id="menuFio"></div>
+      </div>
+    </section>
+    <section class="view" id="v-ficha"></section>
+    <section class="view" id="v-handouts">
+      <div class="hoGrid">
+        <div class="panel" style="display:flex;flex-direction:column;gap:10px;min-width:0">
+          <h2>Gerador de handouts</h2>
+          <div id="hoForm" style="display:flex;flex-direction:column;gap:8px"></div>
+          <h3>Salvos</h3>
+          <div id="hoLista" style="display:flex;flex-direction:column;gap:6px"></div>
+        </div>
+        <div class="hoPrev" id="hoPrev"></div>
+      </div>
+    </section>
+  </main>
+  <aside id="dock"></aside>
+</div>
+<div id="espera"><div><img src="assets/img/ui/ordem-paranormal-enigma-do-medo.gif" alt=""><h2>Mesa Virtual</h2><p id="esperaTxt">Conectando…</p></div></div>
+<div id="toasts"></div>
+<div id="modal"><div class="caixa"></div></div>
+<div id="fichaFrame"><div class="fbar"><b id="fichaFrameT">Ficha</b><span class="grow"></span><button class="btn mini" id="fichaFrameX">Fechar</button></div><iframe id="fichaIf" title="Ficha do site"></iframe></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="js/vtt/core.js"></script>
+<script src="js/vtt/net.js"></script>
+<script src="js/vtt/fichas.js"></script>
+<script src="js/vtt/sync.js"></script>
+<script src="js/vtt/assets.js"></script>
+<script src="js/vtt/luz.js"></script>
+<script src="js/vtt/fx.js"></script>
+<script src="js/vtt/mesa.js"></script>
+<script src="js/vtt/mesa3d.js"></script>
+<script src="js/vtt/editor.js"></script>
+<script src="js/vtt/tokens.js"></script>
+<script src="js/vtt/mural.js"></script>
+<script src="js/vtt/handouts.js"></script>
+<script src="js/vtt/ui-ficha.js"></script>
+<script src="js/vtt/app.js"></script>
+</body>
+</html>

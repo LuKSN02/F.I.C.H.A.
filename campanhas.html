@@ -2416,7 +2416,7 @@ window.abrirCampanha = async function(id) {
 // ══ ABRIR TABLETOP ══
 window.abrirTabletop = function() {
     if (!campanhaAtual) { mostrarToast('⚠ Selecione uma campanha primeiro'); return; }
-    (window.irComTransicao || function(u){window.location.href=u;})(`tabletop.html?campanha=${campanhaAtual}`);
+    (window.irComTransicao || function(u){window.location.href=u;})(`vtt.html?campanha=${campanhaAtual}`);
 };
 
 // ══ RENDER AGENTES ══
