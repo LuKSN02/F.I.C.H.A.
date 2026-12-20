@@ -1,0 +1,24 @@
+/* F.I.C.H.A. — Modo leve (ativado por js/modo-leve.js com a classe html.leve) */
+#btn-leve{position:fixed;left:10px;bottom:10px;z-index:2147483000;font:11px 'Share Tech Mono',ui-monospace,monospace;letter-spacing:.08em;color:#8aa4c0;background:rgba(5,13,26,.85);border:1px solid rgba(138,164,192,.35);border-radius:99px;padding:5px 12px;cursor:pointer;opacity:.55;display:flex;align-items:center;gap:7px;transition:opacity .15s}
+#btn-leve:hover,#btn-leve.on{opacity:1}
+#btn-leve.on{color:#39d353;border-color:rgba(57,211,83,.5)}
+@media (max-width:640px){#btn-leve{bottom:76px}}
+
+/* animações e transições: terminam instantaneamente (o estado final continua o mesmo) */
+html.leve *,html.leve *::before,html.leve *::after{
+  animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;
+  transition-duration:.001s!important;transition-delay:0s!important;scroll-behavior:auto!important}
+/* desfoque de fundo e filtros de blur são os efeitos mais caros de pintar */
+html.leve *,html.leve *::before,html.leve *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;text-shadow:none!important}
+html.leve :not(img):not(video):not(canvas):not(svg){filter:none!important}
+html.leve [style*="backdrop-filter"]{backdrop-filter:none!important}
+/* camadas puramente decorativas */
+html.leve #particle-canvas,
+html.leve .lg-bg,html.leve .lg-scan,html.leve .lg-grain,html.leve .lg-tear,html.leve .lg-runes,html.leve .lg-ritual,html.leve .lg-medo-sym,
+html.leve .hero-scanlines,html.leve .scan-wrap::after,html.leve .hero-img-glow,html.leve .glitch-wrap::before,html.leve .glitch-wrap::after,
+html.leve .hx-reticle,html.leve .alert-strip-track{display:none!important}
+html.leve #modal-login-overlay{background:var(--tema-bg-body2,#050d1a)!important}
+/* modais com fundo quase opaco no lugar do desfoque */
+html.leve [id^="modal-"],html.leve [id$="-overlay"]{background-color:rgba(0,0,0,.94)}
+/* listas longas: só pinta o que está na tela */
+html.leve .dossie-card,html.leve .campanha-card,html.leve .inv-item,html.leve .hab-card,html.leve .ritual-card{content-visibility:auto;contain-intrinsic-size:auto 360px}

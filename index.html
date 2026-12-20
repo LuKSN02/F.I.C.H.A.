@@ -17,6 +17,8 @@
     <link rel="stylesheet" href="css/perfil-card.css">
     <link rel="stylesheet" href="css/perfil-edit.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
+<link rel="stylesheet" href="css/modo-leve.css">
+<script src="js/modo-leve.js"></script>
 </head>
 
 <style>
@@ -4265,6 +4267,7 @@ body { transition: background 0.6s ease; }
 
         // Observa estado de autenticação — ÚNICA fonte de verdade para login/logout
         onAuthStateChanged(auth, user => {
+            window._authResolvido = true;
             if (user) {
                 const usuario = user.displayName || user.email.replace('@ficha.local', '');
                 // Usa apenas sessionStorage (limpa ao fechar o browser) + variável em memória
@@ -4292,6 +4295,17 @@ body { transition: background 0.6s ease; }
                 document.getElementById('modal-login-overlay').classList.remove('d-none');
             }
         });
+
+        // Rede de segurança: se o Firebase Auth não responder (outra aba segurando o IndexedDB, rede lenta,
+        // bloqueio de extensão), não deixa a tela em branco. Mostra o login e avisa.
+        setTimeout(() => {
+            if (window._authResolvido) return;
+            console.warn('[FICHA] Firebase Auth não respondeu em 7s.');
+            const ov = document.getElementById('modal-login-overlay');
+            if (ov) ov.classList.remove('d-none');
+            const er = document.getElementById('login-erro');
+            if (er) er.textContent = 'A conexão com o servidor está lenta. Feche outras abas do F.I.C.H.A. e recarregue a página (Ctrl+F5).';
+        }, 7000);
     </script>
 
     <script>
@@ -7068,6 +7082,7 @@ confirmarCrop = async function() {
         }
 
         function loop() {
+            if (document.documentElement.classList.contains('leve')) { ctx.clearRect(0, 0, W, H); return; } // modo leve: sem partículas
             ctx.clearRect(0, 0, W, H);
             const rgb = getThemeColor();
             for (const p of particles) { p.update(); p.draw(rgb); }

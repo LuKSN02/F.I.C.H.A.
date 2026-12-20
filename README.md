@@ -27,6 +27,7 @@ O F.I.C.H.A. é uma plataforma web para jogar Ordem Paranormal. Cada jogador cri
 | **Mesa Virtual (VTT)** | Mapa 2D e 3D, névoa de guerra, portas e lanternas, tokens ligados às fichas, iniciativa, chat de dados, mural de investigação e gerador de handouts. Detalhes abaixo. |
 | **Portraits** | Retratos do personagem para uso em transmissão (overlay para OBS), incluindo o estilo Vigilante e o tema Natal Macabro. |
 | **Homebrew** | Conteúdo caseiro: classes, rituais e regras extras. |
+| **Modo leve** | Para PCs fracos ou para jogar com Discord e stream abertos: tira animações, desfoques, partículas e efeitos decorativos. Liga sozinho em máquinas com 4 núcleos ou menos; o botão no canto da tela força ligado, desligado ou automático. |
 | **Temas** | Medo, Sangue, Morte, Conhecimento, Energia, Dossiê de Investigação e Natal Macabro. O tema escolhido vale em todas as páginas. |
 
 ## Mesa Virtual (VTT)

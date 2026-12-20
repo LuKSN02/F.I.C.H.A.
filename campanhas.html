@@ -1802,6 +1802,8 @@ body { transition: background 0.5s ease; }
 <link rel="stylesheet" href="css/ficha-design.css">
 <link rel="stylesheet" href="css/perfil-card.css">
 <link rel="stylesheet" href="css/perfil-edit.css">
+<link rel="stylesheet" href="css/modo-leve.css">
+<script src="js/modo-leve.js"></script>
 </head>
 <body>
 
@@ -4490,6 +4492,7 @@ window.fazerLogout = async function() {
     window.addEventListener('resize', resize);
 
     function loop() {
+        if (document.documentElement.classList.contains('leve')) { ctx.clearRect(0, 0, W, H); return; } // modo leve: sem partículas
         ctx.clearRect(0, 0, W, H);
         const rgb = getRgb();
         particles.forEach(p => { p.update(); p.draw(rgb); });

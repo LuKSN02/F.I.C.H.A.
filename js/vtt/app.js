@@ -90,7 +90,7 @@ const App={
       el('button',{class:'btn ico',id:'btnDock',title:'Mostrar ou esconder o painel',onclick:()=>{UI.dockOculto=!UI.dockOculto;saveUI();this.aplicarDock()}},'Painel'));
     if(Net.modo!=='demo')t.append(el('a',{class:'btn ico',href:'campanhas.html'},'Voltar'));
     this.aplicarReduzir();this.aplicarTemaBtn();
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches&&!localStorage.getItem(KEYUI)){UI.reduzir=true;this.aplicarReduzir()}
+    if((matchMedia('(prefers-reduced-motion: reduce)').matches||window.FichaLeve?.ativo)&&!localStorage.getItem(KEYUI)){UI.reduzir=true;if(window.FichaLeve?.ativo){UI.qualidade='baixo'}saveUI();this.aplicarReduzir()}
   },
   header2(){
     const n=Object.keys(Sync.online||{}).length;
