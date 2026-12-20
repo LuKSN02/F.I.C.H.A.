@@ -21,6 +21,7 @@ O F.I.C.H.A. é uma plataforma web para jogar Ordem Paranormal. Cada jogador cri
 | Área | O que tem |
 |---|---|
 | **Agentes** | Criação de agente ou NPC, ficha completa com atributos, perícias, ataques, inventário, rituais, habilidades, condições, descrição e histórico de rolagens. Modo de visualização para o Mestre e para os colegas de mesa. |
+| **Compartilhar ficha** | O link abre a ficha inteira em **modo inspeção** (somente leitura), sem precisar adicionar. Quem recebe pode, se quiser, adicionar uma cópia à própria conta. O link vale por 7 dias. |
 | **Sistema Vigília** | Ficha própria para o sistema Vigília, com visão para tablet. |
 | **Campanhas** | O Mestre cria a campanha, convida jogadores e vincula os agentes. Rolagens ficam compartilhadas em tempo real. |
 | **Mesa Virtual (VTT)** | Mapa 2D e 3D, névoa de guerra, portas e lanternas, tokens ligados às fichas, iniciativa, chat de dados, mural de investigação e gerador de handouts. Detalhes abaixo. |

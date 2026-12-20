@@ -10137,6 +10137,8 @@ async function gerarCompartilhamento() {
 
         const url = new URL(window.location.href);
         url.search = '';
+        // Fichas da Ordem abrem no modo inspeção (somente leitura); Vigília mantém o fluxo antigo
+        if ((dadosCompartilhados.ficha || {}).sistema !== 'vigilia') url.pathname = url.pathname.replace(/[^\/]*$/, '') + 'ficha-view.html';
         url.searchParams.set('compartilhado', shareId);
         const link = url.toString();
 
@@ -10208,6 +10210,12 @@ async function verificarFichaCompartilhada() {
     }
     if (dados.expiraEm && Date.now() > dados.expiraEm) {
         mostrarToast('⚠️ ESTE LINK DE COMPARTILHAMENTO EXPIROU');
+        return;
+    }
+
+    // Links antigos (ficha.html?compartilhado=...) abrem o modo inspeção; "aceitar=1" mostra o aviso de adicionar
+    if (params.get('aceitar') !== '1' && dados.ficha.sistema !== 'vigilia') {
+        location.replace('ficha-view.html?compartilhado=' + encodeURIComponent(shareId));
         return;
     }
 
@@ -10359,7 +10367,7 @@ if ('serviceWorker' in navigator) {
     <!-- Corpo -->
     <div style="padding:24px;">
       <div style="font-size:0.75rem;color:var(--text-dim);font-family:'Share Tech Mono',monospace;line-height:1.6;margin-bottom:16px;">
-        Gere um link de compartilhamento desta ficha. Quem abrir o link poderá escolher adicionar uma cópia desta ficha à própria conta.
+        Gere um link de compartilhamento desta ficha. Quem abrir o link poderá ver a ficha inteira em modo inspeção (somente leitura) e escolher adicionar uma cópia à própria conta.
       </div>
 
       <div id="compartilhar-loading" style="text-align:center;color:var(--text-dim);font-family:'Share Tech Mono',monospace;font-size:0.85rem;padding:10px 0;">⏳ Gerando link...</div>

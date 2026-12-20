@@ -328,6 +328,12 @@
         .sec-title { font-size:0.7rem; letter-spacing:3px; text-transform:uppercase; color:var(--text-dim); border-bottom:1px solid var(--border); padding-bottom:6px; margin-bottom:12px; }
 
         /* loading */
+
+        #inspecao-bar { position:sticky; top:0; z-index:50; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:10px 18px; background:linear-gradient(90deg,rgba(var(--tema-glow-rgb,58,123,213),.28),rgba(0,0,0,.85)); border-bottom:1px solid var(--tema-primary,#3a7bd5); font-family:'Share Tech Mono',monospace; font-size:.78rem; color:#cfe0f5; }
+        #inspecao-bar .insp-txt { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+        #inspecao-bar .insp-tag { padding:3px 10px; border:1px solid var(--tema-primary-light,#7ab3f5); border-radius:99px; color:var(--tema-primary-light,#7ab3f5); letter-spacing:2px; text-transform:uppercase; font-size:.68rem; }
+        .insp-add { display:inline-block; background:var(--green,#39d353); color:#06120a; font:700 .8rem 'Oswald',sans-serif; letter-spacing:2px; text-transform:uppercase; padding:8px 16px; border-radius:8px; text-decoration:none; }
+        .insp-add:hover { filter:brightness(1.1); color:#06120a; }
         #loading-screen { position:fixed; inset:0; background:#0a000f; display:flex; align-items:center; justify-content:center; z-index:9999; flex-direction:column; gap:16px; }
         .loading-spinner { width:48px; height:48px; border:3px solid var(--border); border-top-color:var(--purple); border-radius:50%; animation:spin 0.8s linear infinite; }
         @keyframes spin { to { transform:rotate(360deg); } }
@@ -454,6 +460,8 @@
         </div>
     </div>
 </nav>
+
+<div id="inspecao-bar" style="display:none;"></div>
 
 <div class="ficha-wrapper" id="ficha-wrapper" style="display:none;">
     <!-- COLUNA ESQUERDA -->
@@ -596,6 +604,7 @@
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyBziPlsUPMpNleC0vezR1UfNXqbjiC9Rws",
@@ -609,6 +618,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db  = getDatabase(app);
+const auth = getAuth(app);
 
 const PERICIAS = [
     { nome:'Acrobacia',atrib:'AGI' },{ nome:'Adestramento',atrib:'PRE' },
@@ -637,6 +647,7 @@ const agenteDoc  = params.get('agenteDoc');
 const campanhaId = params.get('campanha');
 const fichaId    = params.get('fichaId');
 const playerNome = params.get('playerNome'); 
+const shareId    = params.get('compartilhado');
 
 // Botão voltar
 const btnVoltar = document.getElementById('btn-voltar-camp');
@@ -747,7 +758,47 @@ window.confirmarAbrirPortrait = function() {
     window.open(window._portraitUrl || 'portrait.html', '_blank');
 };
 
+// ══════════════════════════════════════════════
+// MODO INSPEÇÃO — ficha compartilhada por link (somente leitura)
+// ══════════════════════════════════════════════
+function esperarAuth() {
+    return new Promise(res => { const t = setTimeout(res, 2500); const un = onAuthStateChanged(auth, () => { clearTimeout(t); un(); res(); }); });
+}
+async function initCompartilhado() {
+    try {
+        await esperarAuth(); // se a pessoa estiver logada, a leitura vai com o login dela
+        let dados = null;
+        try { const snap = await get(ref(db, `compartilhamentos/${shareId}`)); if (snap.exists()) dados = snap.val(); } catch(e) { console.warn('Leitura do compartilhamento falhou:', e); }
+        if (!dados) { try { const l = localStorage.getItem('compartilhamento_' + shareId); if (l) dados = JSON.parse(l); } catch(e) {} }
+        if (!dados || !dados.ficha) { mostrarErro('Link de compartilhamento inválido ou removido.', 'index.html'); return; }
+        if (dados.expiraEm && Date.now() > dados.expiraEm) { mostrarErro('Este link de compartilhamento expirou. Peça um novo link ao dono da ficha.', 'index.html'); return; }
+
+        const aceitarUrl = `ficha.html?compartilhado=${encodeURIComponent(shareId)}&aceitar=1`;
+        const dias = dados.expiraEm ? Math.max(0, Math.ceil((dados.expiraEm - Date.now()) / 86400000)) : null;
+        const por = dados.compartilhadoPor ? `por <b>${String(dados.compartilhadoPor).replace(/[<>&]/g,'')}</b>` : '';
+        document.getElementById('inspecao-bar').innerHTML = `
+            <div class="insp-txt"><span class="insp-tag">Modo inspeção</span>
+                <span>Somente leitura · ficha compartilhada ${por}${dias!=null?` · link vale por mais ${dias} dia${dias===1?'':'s'}`:''}</span></div>
+            <a class="insp-add" href="${aceitarUrl}">＋ Adicionar à minha conta</a>`;
+        document.getElementById('inspecao-bar').style.display = 'flex';
+        document.getElementById('btn-voltar-camp').href = 'index.html';
+        ['btn-portrait-view','btn-portrait-mobile'].forEach(i => { const b = document.getElementById(i); if (b) b.style.display = 'none'; });
+
+        if (dados.ficha.sistema === 'vigilia') {
+            mostrarErro('Esta é uma ficha do sistema Vigília. Use "Adicionar à minha conta" para abrir a cópia.', 'index.html');
+            const l = document.getElementById('loading-screen'); l.insertAdjacentHTML('beforeend', `<a href="${aceitarUrl}" class="insp-add" style="margin-top:12px">＋ Adicionar à minha conta</a>`);
+            return;
+        }
+        const agente = dados.ficha || {}, estado = dados.estado || {};
+        if (!estado.fotoCostum && agente.fotoCostum) estado.fotoCostum = agente.fotoCostum;
+        renderFicha(agente, estado);
+        document.getElementById('loading-screen').style.display = 'none';
+        document.getElementById('ficha-wrapper').style.display = 'grid';
+    } catch(e) { console.error(e); mostrarErro('Erro ao carregar a ficha compartilhada: ' + e.message, 'index.html'); }
+}
+
 async function init() {
+    if (shareId) return initCompartilhado();
     try {
         let fichaIdFinal = fichaId;
 
@@ -975,11 +1026,12 @@ function renderDescricao(desc) {
     el.innerHTML = (elementoHtml + html) || `<p style="color:var(--text-dim);font-size:0.8rem;font-family:'Share Tech Mono',monospace;">▸ Nenhuma descrição registrada.</p>`;
 }
 
-function mostrarErro(msg) {
+function mostrarErro(msg, voltar) {
+    voltar = voltar || 'campanhas.html';
     document.getElementById('loading-screen').innerHTML = `
         <div style="color:var(--red);font-family:'Share Tech Mono',monospace;text-align:center;padding:20px;max-width:400px;">
             ⚠ ${msg}<br><br>
-            <a href="campanhas.html" style="color:var(--purple-neon);font-size:0.8rem;">← Voltar para Campanhas</a>
+            <a href="${voltar}" style="color:var(--purple-neon);font-size:0.8rem;">← Voltar</a>
         </div>`;
 }
 

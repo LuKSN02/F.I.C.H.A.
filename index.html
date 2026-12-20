@@ -7693,7 +7693,7 @@ confirmarCrop = async function() {
     <!-- Corpo -->
     <div style="padding:24px;">
       <div style="font-size:0.75rem;color:#6a8aaa;font-family:'Share Tech Mono',monospace;line-height:1.6;margin-bottom:16px;">
-        Gere um link de compartilhamento desta ficha. Quem abrir o link poderá escolher adicionar uma cópia desta ficha à própria conta.
+        Gere um link de compartilhamento desta ficha. Quem abrir o link poderá ver a ficha inteira em modo inspeção (somente leitura) e escolher adicionar uma cópia à própria conta.
       </div>
 
       <div id="compartilhar-loading" style="text-align:center;color:#6a8aaa;font-family:'Share Tech Mono',monospace;font-size:0.85rem;padding:10px 0;">⏳ Gerando link...</div>
@@ -7848,7 +7848,7 @@ async function gerarCompartilhamento() {
         }
 
         const url = new URL(window.location.href.replace(/index\.html.*$|\/$/, ''));
-        url.pathname = url.pathname.replace(/index\.html$/, '') + 'ficha.html';
+        url.pathname = url.pathname.replace(/index\.html$/, '') + ((dadosCompartilhados.ficha || {}).sistema === 'vigilia' ? 'ficha.html' : 'ficha-view.html');
         url.search = '';
         url.searchParams.set('compartilhado', shareId);
         const link = url.toString();
