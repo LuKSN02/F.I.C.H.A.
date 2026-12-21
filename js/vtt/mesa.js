@@ -23,7 +23,7 @@ const Mesa={
     this.resize();this.centrar(true);
     Luz.carregarMemoria();
     Bus.on('remoto',()=>{Luz.invalidar();this.checarCena()});
-    Bus.on('change',t=>{if(t==='cena'||t==='remoto'){Luz.invalidar();M3.ok&&M3.sujo()}});
+    Bus.on('change',t=>{if(t==='cena'||t==='remoto'||t==='remoto-cena'){Luz.invalidar();if(M3.ok){M3.sujo();const g=M3.sigGeom();if(M3._sg!==undefined&&g!==M3._sg)M3.reconstruir();M3._sg=g}}});
     Bus.on('asset',()=>{M3.ok&&M3.sujo()});
     Bus.on('ping',p=>{this.pings.push({...p,t0:performance.now()});FX.bip(880,.08,.05)});
     requestAnimationFrame(t=>this.loop(t));
@@ -237,7 +237,7 @@ const Mesa={
     const mud=Luz.atualizarMemoria();
     const agora=performance.now();
     for(const tk of S.cena.tokens){if(tk.tipo==='jogador')continue;
-      const lit=Luz.iluminado(tk);if(lit)this.vis.set(tk.id+'_ate',agora+300);
+      const lit=Luz.claridade()>=.5||Luz.iluminado(tk);if(lit)this.vis.set(tk.id+'_ate',agora+300);
       const alvo=agora<(this.vis.get(tk.id+'_ate')||0)?1:0;
       const a=this.vis.get(tk.id)||0;this.vis.set(tk.id,a+(alvo-a)*.45);
       tk._lit=lit}
@@ -264,7 +264,9 @@ const Mesa={
     // paredes: mapas com arte só mostram o traçado ao Mestre (ou no editor)
     if(!bg||(mestre||edit)){x.lineCap='round';x.strokeStyle=bg?'rgba(120,160,255,.55)':'#4d4d5a';x.lineWidth=bg?.1:.24;x.beginPath();for(const s of C.paredes){x.moveTo(s[0],s[1]);x.lineTo(s[2],s[3])}x.stroke()}
     this.desenharPortas(x,C,t);
-    if(!edit)this.desenharNevoa(mestre?.5:1);
+    const cl=Luz.claridade();
+    if(!edit&&cl<1)this.desenharNevoa((mestre?.5:1)*(1-cl));
+    if(!edit&&cl>0){x.save();x.globalCompositeOperation='multiply';x.fillStyle=cl>=1?'rgb(255,252,244)':'rgb(255,214,168)';x.globalAlpha=cl>=1?.0:.55;x.fillRect(0,0,C.largura,C.altura);x.restore()}
     M();
     // tokens: maiores primeiro, para os pequenos ficarem por cima
     const lista=[...C.tokens].sort((a,b)=>b.tam-a.tam);

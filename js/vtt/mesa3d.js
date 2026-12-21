@@ -18,9 +18,15 @@ const M3={
     c.addEventListener('pointerdown',e=>this.down(e));addEventListener('pointermove',e=>this.move(e));
     c.addEventListener('wheel',e=>{e.preventDefault();if(e.shiftKey){this.cam.pitch=clamp(this.cam.pitch-e.deltaY*.002,rad(15),rad(85));return}this.cam.dist=clamp(this.cam.dist*Math.exp(e.deltaY*.0012),2,90)},{passive:false});
     c.addEventListener('contextmenu',e=>e.preventDefault());
-    this.ok=true;this.construir();this.aplicarQualidade();this.resize();return true;
+    this.ok=true;this._sg=this.sigGeom();this.construir();this.aplicarQualidade();this.resize();return true;
   },
-  ao3D(){this.seguir=!ehMestre();this.sujo();App.camBtn?.()},
+  ao3D(){
+    const C=S.cena,tk=Mesa.controlado();
+    this.seguir=!ehMestre()&&!!tk;
+    if(tk){this.cam.tx=tk.x;this.cam.tz=tk.y}else{this.cam.tx=C.largura/2;this.cam.tz=C.altura/2;this.cam.dist=clamp(Math.max(C.largura,C.altura)*.85,14,70)}
+    this.sujo();App.camBtn?.()},
+  /* assinatura da geometria: se paredes, portas (posição) ou adereços mudaram, a malha 3D precisa ser refeita */
+  sigGeom(){const C=S.cena;return JSON.stringify([C.id,C.paredes,C.portas.map(p=>[p.x1,p.y1,p.x2,p.y2]),C.props,C.paredes3d,C.largura,C.altura])},
   sujo(){this.dirty=true},
   reconstruir(){if(this.ok)this.construir()},
   patch(m){
@@ -187,9 +193,15 @@ const M3={
   },
   frame(t,dt){
     const C=S.cena,mestre=verTudo();
-    this.U.uMestre.value=mestre?.25:0;this.amb.intensity=mestre?.2:(C.ambiente.luz_ambiente??.02);
+    const cl=Luz.claridade(),per=Luz.periodo();
+    this.U.uMestre.value=Math.max(mestre?.25:0,cl*.5);
+    this.amb.intensity=Math.max(mestre?.2:(C.ambiente.luz_ambiente??.02),per==='dia'?1.05:per==='tarde'?.55:0);
+    this.amb.color.setHex(per==='tarde'?0xffd9b0:0xffffff);
     if(this.chaoSig!==this.sigChao())this.atualizarChao();
-    const tk=Mesa.controlado();if(this.seguir&&tk){this.cam.tx=lerp(this.cam.tx,tk.x,1-Math.exp(-5*dt));this.cam.tz=lerp(this.cam.tz,tk.y,1-Math.exp(-5*dt))}
+    if(this.memTex&&this.memTex.image.data!==Luz.mem){this.reconstruir()}
+    const tk=Mesa.controlado();
+    if(this.seguir&&!tk){this.seguir=false;App.camBtn?.();this.cam.tx=C.largura/2;this.cam.tz=C.altura/2}
+    if(this.seguir&&tk){this.cam.tx=lerp(this.cam.tx,tk.x,1-Math.exp(-5*dt));this.cam.tz=lerp(this.cam.tz,tk.y,1-Math.exp(-5*dt))}
     const cp=Math.cos(this.cam.pitch),d=this.cam.dist;
     this.camera.position.set(this.cam.tx+Math.sin(this.cam.az)*d*cp,d*Math.sin(this.cam.pitch),this.cam.tz+Math.cos(this.cam.az)*d*cp);
     this.camera.lookAt(this.cam.tx,0,this.cam.tz);

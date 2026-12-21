@@ -219,6 +219,7 @@ const App={
     const B=(r,fn,c='')=>el('button',{class:'btn '+c,onclick:fn},r);
     p.append(
       sec('Visão da mesa',cheio([['auto','Visão do Mestre'],['jogador','Como jogador']],UI.ver,k=>{UI.ver=k;saveUI();this.painelMestre();Mural.render();Bus.emit('change','cena')})),
+      sec('Período do dia',cheio([['dia','Dia'],['tarde','Tarde'],['noite','Noite']],Luz.periodo(),k=>{C.ambiente.periodo=k;commit('cena');this.painelMestre()}),el('small',{class:'dim'},'Dia e tarde: os jogadores veem o mapa todo. Noite: só o que as lanternas iluminam.')),
       sec('Modo da cena',cheio([['2d','2D'],['3d','3D']],C.modo,m=>{C.modo=m;UI.modoLocal=null;commit('cena')})),
       sec('Atmosfera',
         sl('Medo','Distorce a imagem e escurece a mesa',A.medo||0,v=>{A.medo=v;commit('cena',{local:false})}),

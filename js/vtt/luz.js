@@ -120,6 +120,12 @@ const Luz={
   resetar(){this.mem.fill(0);this.paraCanvas();this.memMudou=true;this.salvarMemoria()},
   revelarTudo(){this.mem.fill(1);this.paraCanvas();this.memMudou=true;this.salvarMemoria()},
   apagarArea(x,y,r){const C=this.cel;for(let j=0;j<this.memRows;j++)for(let i=0;i<this.memCols;i++){if(Math.hypot((i+.5)*C-x,(j+.5)*C-y)<=r)this.mem[j*this.memCols+i]=0}this.paraCanvas();this.memMudou=true;this.salvarMemoria()},
+  /* raio de colisão: bem menor que o token, senão ninguém passa por um vão de porta (1,5 m) sem acertar o centro */
+  rTk(tk){return clamp(raioTk(tk)*.4,.2,.34)},
+  /* período do dia da cena: dia = tudo visível, tarde = visível e mais escuro, noite = só a luz dos tokens */
+  PERIODOS:{dia:1,tarde:.62,noite:0},
+  periodo(){const p=S.cena?.ambiente?.periodo;return p in this.PERIODOS?p:'tarde'},
+  claridade(){return this.PERIODOS[this.periodo()]},
   /* colisão simples: círculo contra segmentos */
   colide(x,y,r=.32){
     for(const s of this.segs()){
@@ -130,13 +136,13 @@ const Luz={
   },
   /* leva o token até (nx,ny) em passos curtos, deslizando nas paredes: nada atravessa mesmo com arrasto rápido */
   deslizar(tk,nx,ny){
-    const r=clamp(raioTk(tk)*.7,.28,.6),dx=nx-tk.x,dy=ny-tk.y,n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/.12));
+    const r=this.rTk(tk),dx=nx-tk.x,dy=ny-tk.y,n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/.12));
     for(let i=0;i<n;i++){const sx=dx/n,sy=dy/n;
       if(!this.colide(tk.x+sx,tk.y,r))tk.x+=sx;
       if(!this.colide(tk.x,tk.y+sy,r))tk.y+=sy}
   },
   mover(tk,dx,dy){
-    const r=clamp(raioTk(tk)*.7,.28,.6);
+    const r=this.rTk(tk);
     if(!this.colide(tk.x+dx,tk.y,r))tk.x+=dx;
     if(!this.colide(tk.x,tk.y+dy,r))tk.y+=dy;
   }
