@@ -66,6 +66,7 @@ const Fichas={
     Net.agentes(lista=>{
       const vivos=new Set();
       for(const a of lista){
+        if(!Net.mestre&&(a.playerUid||'')!==Net.uid)continue;   // jogador nunca carrega a ficha dos outros
         const id=String(a.fichaLocalId??a.id??a.docId);vivos.add(id);
         const m=this.mapa[id]||(this.mapa[id]={id,ag:{},est:{},doc:a});m.doc=a;
         if(!this.unsubs[id]){
@@ -82,7 +83,7 @@ const Fichas={
   _t:0,
   _mudou(id){clearTimeout(this._t);this._t=setTimeout(()=>{this._cache=null;Bus.emit('fichas',id)},30)},
   ids(){return Object.keys(this.mapa)},
-  lista(){if(!this._cache)this._cache=this.ids().map(id=>this.vm(id)).filter(Boolean).sort((a,b)=>a.nome.localeCompare(b.nome));return this._cache},
+  lista(){if(!this._cache)this._cache=this.ids().map(id=>this.vm(id)).filter(Boolean).filter(f=>Net.mestre||f.playerUid===Net.uid).sort((a,b)=>a.nome.localeCompare(b.nome));return this._cache},
   minhas(){return this.lista().filter(f=>f.playerUid===Net.uid)},
   ehMeu(id){if(id==null||id==='')return false;const f=this.pegar(id);return !!f&&f.playerUid===Net.uid},
   ativoId(){const m=this.minhas();return m.find(f=>f.id===String(UI.ativo))?.id||m[0]?.id||''},

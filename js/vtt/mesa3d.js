@@ -131,17 +131,17 @@ const M3={
   },
   /* luzes por token */
   sincLuzes(){
-    const fontes=Luz.fontes,ids=new Set(fontes.map(f=>f.tk.id));
-    for(const[id,l]of this.luzes){if(!ids.has(id)||l.preset!==tokenDe(id)?.luz){this.scene.remove(l.luz);l.luz.target&&this.scene.remove(l.luz.target);l.luz.dispose?.();this.luzes.delete(id)}}
+    const fontes=Luz.fontes,ids=new Set(fontes.map(f=>f.tk.id)),porId=new Map(fontes.map(f=>[f.tk.id,f]));
+    for(const[id,l]of this.luzes){if(!ids.has(id)||l.preset!==porId.get(id).p){this.scene.remove(l.luz);l.luz.target&&this.scene.remove(l.luz.target);l.luz.dispose?.();this.luzes.delete(id)}}
     const Q=this.Q();let sombras=0;
     const ordem=[...fontes].sort((a,b)=>(b.cone-a.cone));
     for(const f of ordem){
       let l=this.luzes.get(f.tk.id);
-      const quer=sombras<Q.sombras&&(f.cone||Q.pontoSombra);if(quer)sombras++;
+      const quer=!f.amb&&sombras<Q.sombras&&(f.cone||Q.pontoSombra);if(quer)sombras++;
       if(!l){const p=f.p;
         const luz=f.cone?new THREE.SpotLight(p.cor,p.intensity,p.distance,p.angle,p.penumbra,p.decay):new THREE.PointLight(p.cor,p.intensity,p.distance,p.decay);
         luz.shadow.bias=-.0005;luz.shadow.normalBias=.02;this.scene.add(luz);if(luz.target)this.scene.add(luz.target);
-        l={luz,preset:f.tk.luz,sombra:null};this.luzes.set(f.tk.id,l)}
+        l={luz,preset:f.p,sombra:null};this.luzes.set(f.tk.id,l)}
       if(l.sombra!==quer){l.luz.castShadow=quer;l.sombra=quer;l.luz.shadow.mapSize.set(f.cone?Q.mapa:Q.mapa/2,f.cone?Q.mapa:Q.mapa/2);if(l.luz.shadow.map){l.luz.shadow.map.dispose();l.luz.shadow.map=null}
         this.grupo.traverse(o=>{if(o.material&&o.material.needsUpdate!==undefined)o.material.needsUpdate=true});this.dirty=true}
       const P=f.p;l.luz.position.set(f.ox,1.4,f.oy);

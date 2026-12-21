@@ -161,8 +161,8 @@ const App={
   /* ===== painel lateral ===== */
   dock(){
     const d=$('#dock');const abas=[['pers','Personagem'],['ini','Iniciativa'],['chat','Chat'],['mestre','Mestre']];
-    if(!abas.some(a=>a[0]===UI.dock)||(UI.dock==='mestre'&&!Net.mestre))UI.dock='chat';
-    d.append(el('div',{class:'dtabs'},...abas.map(([k,r])=>el('button',{'data-d':k,class:k==='mestre'?'so-mestre':'',onclick:()=>{UI.dock=k;saveUI();this.dockAtualizar('aba')}},r))),
+    if(!Net.mestre)UI.dock='pers';else if(!abas.some(a=>a[0]===UI.dock))UI.dock='chat';
+    d.append(el('div',{class:'dtabs',hidden:!Net.mestre},...abas.map(([k,r])=>el('button',{'data-d':k,class:k==='mestre'?'so-mestre':'',onclick:()=>{UI.dock=k;saveUI();this.dockAtualizar('aba')}},r))),
       el('div',{class:'dbody',id:'dk-pers'}),el('div',{class:'dbody',id:'dk-ini'}),
       el('div',{class:'dbody',id:'dk-chat'},el('div',{class:'linha',id:'rolador'},el('input',{type:'text',id:'expr',value:'1d20',placeholder:'2d6+3'}),el('button',{class:'btn on',onclick:()=>this.rolarLivre()},'Rolar'),el('label',{class:'linha dim so-mestre'},el('input',{type:'checkbox',id:'secr'}),'oculta')),
         el('div',{class:'linha rapidos'},...['1d20','1d12','1d10','1d8','1d6','1d4'].map(x=>el('button',{class:'btn mini',onclick:()=>{$('#expr').value=x;this.rolarLivre()}},x))),el('div',{id:'logLista'})),
@@ -171,12 +171,13 @@ const App={
   },
   dockAtualizar(t){
     const d=$('#dock');if(!d)return;
+    if(!Net.mestre&&UI.dock!=='pers')UI.dock='pers';
     $$('.dtabs button',d).forEach(b=>b.classList.toggle('on',b.dataset.d===UI.dock));
     $$('.dbody',d).forEach(b=>b.classList.toggle('on',b.id==='dk-'+UI.dock));
     if(UI.dock==='pers')this.dockPers();
     if(UI.dock==='ini')this.dockIni();
   },
-  idPers(){const tk=ehMestre()&&UI.sel?tokenDe(UI.sel):null;return(tk?.jogador&&String(tk.jogador))||UI.verFicha||Fichas.ativoId()||Fichas.lista()[0]?.id||''},
+  idPers(){if(!ehMestre())return Fichas.ativoId()||Fichas.minhas()[0]?.id||'';const tk=UI.sel?tokenDe(UI.sel):null;return(tk?.jogador&&String(tk.jogador))||UI.verFicha||Fichas.ativoId()||Fichas.lista()[0]?.id||''},
   dockPers(){
     const b=$('#dk-pers');if(b.contains(document.activeElement)&&/INPUT|SELECT/.test(document.activeElement.tagName))return;
     b.innerHTML='';const lista=ehMestre()?Fichas.lista():Fichas.minhas();const id=this.idPers();

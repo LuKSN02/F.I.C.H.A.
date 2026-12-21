@@ -412,6 +412,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .td-item:hover,.td-item.ativo{background:rgba(var(--tema-glow-rgb),.18);color:var(--osso)}
 /* painel lateral */
 #dock{grid-column:2;grid-row:2;display:flex;flex-direction:column;min-height:0;background:var(--hx-panel);border-left:1px solid var(--hx-line)}
+.dtabs[hidden]{display:none}
 .dtabs{display:flex;border-bottom:1px solid var(--hx-line)}
 .dtabs button{flex:1;background:none;border:0;border-bottom:2px solid transparent;padding:12px 4px;font:12px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--osso-3)}
 .dtabs button.on{color:var(--sinal);border-bottom-color:var(--sinal);background:rgba(var(--tema-glow-rgb),.08)}

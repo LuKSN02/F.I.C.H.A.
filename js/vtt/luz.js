@@ -6,6 +6,8 @@ const PRESETS={
   lampiao:{nome:'Lampião',tipo:'point',intensity:30,distance:7,decay:2,cor:0xffb060,consumo:.8},
   vela:{nome:'Vela',tipo:'point',intensity:8,distance:4,decay:2,cor:0xff9a40,consumo:.3}
 };
+/* visão mínima do agente no escuro: sem isso, com a lanterna apagada ou sem bateria o jogador via a mesa toda preta */
+const PRESENCA={nome:'Visão no escuro',tipo:'point',intensity:9,distance:3.2,decay:2,cor:0xcfd8ff,consumo:0};
 const Luz={
   mem:new Uint8Array(72*48),memCols:72,memRows:48,cel:.5,cenaId:null,memCanvas:document.createElement('canvas'),memMudou:true,
   _segs:null,_segsKey:'',
@@ -61,6 +63,10 @@ const Luz={
       if((tk.bateria??1)<=0)continue;
       const cone=p.tipo==='spot';
       lista.push({tk,p,ox:tk.x,oy:tk.y,dir:rad(tk.rot),half:cone?p.angle:Math.PI,cone,range:p.distance,f:this.flicker(tk,t),cor:p.cor,pen:p.penumbra??0});
+    }
+    for(const tk of S.cena.tokens){
+      if(tk.tipo!=='jogador'||lista.some(f=>f.tk===tk))continue;
+      lista.push({tk,p:PRESENCA,ox:tk.x,oy:tk.y,dir:rad(tk.rot||0),half:Math.PI,cone:false,range:PRESENCA.distance,f:1,cor:PRESENCA.cor,pen:0,amb:true});
     }
     this.fontes=lista;
   },
